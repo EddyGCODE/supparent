@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Supparent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#EEF2F6;--surface:#FFFFFF;--surface-2:#F4F7FA;--surface-3:#EAEFF4;
+  --ink:#0F1720;--ink-2:#586472;--ink-3:#616D7C;--ink-4:#5E6D7F;
+  --line:#E1E7EE;--line-2:#CFD8E1;--line-strong:#B7C2CE;
+  --brand:#2A44C8;--brand-ink:#1B2E9A;--brand-wash:#EAEDFB;--brand-wash-2:#DEE3F9;--brand-solid:#2A44C8;
+  --spec-lo:#10B7A6;--spec-hi:#3A2E9E;--price-lo:#135C74;--price-hi:#D0432E;
+  --tierA:#0E9F6E;--tierA-wash:#E4F4EC;--tierA-ink:#0B7C56;--tierB:#3B6FE0;--tierB-wash:#E7EEFC;--tierB-ink:#2C64DE;
+  --tierC:#B4690E;--tierC-wash:#F7EEDD;--tierC-ink:#9E5C0C;--warn:#D0432E;--warn-wash:#FBEAE6;--ok:#0E9F6E;
+  --shadow:0 1px 2px rgba(16,23,32,.04),0 4px 16px -6px rgba(16,23,32,.10);
+  --shadow-lg:0 24px 60px -20px rgba(16,23,32,.35);
+  --r:14px;--r-sm:9px;--r-xs:6px;--r-pill:99px;--r-bar:5px;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;--disp:"Space Grotesk",system-ui,sans-serif;--ui:"Inter",system-ui,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);--edge:28px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0A0E13;--surface:#121922;--surface-2:#0F161E;--surface-3:#1A222D;
+  --ink:#E9EEF4;--ink-2:#9BA7B4;--ink-3:#7E8996;--ink-4:#7B8A9C;
+  --line:#212B36;--line-2:#2B3743;--line-strong:#3A4753;
+  --brand:#6E86FF;--brand-ink:#93A6FF;--brand-wash:#191F35;--brand-wash-2:#20284A;--brand-solid:#4664FF;
+  --spec-lo:#22D3C0;--spec-hi:#8B7BFF;--price-lo:#40AAC7;--price-hi:#F87461;--tierA:#34D399;--tierA-wash:#10241C;--tierA-ink:#34D399;--tierB:#7AA0FF;--tierB-wash:#141D30;--tierB-ink:#7AA0FF;
+  --tierC:#E0A048;--tierC-wash:#251C10;--tierC-ink:#E0A048;--warn:#F87461;--warn-wash:#2A1512;--ok:#34D399;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.5);--shadow-lg:0 30px 70px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv05","ss01"}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
+svg{display:block}
+
+/* ——— Topbar ——— */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:600;font-size:15.5px;letter-spacing:-.02em}
+.brand .mark{width:30px;height:30px;border-radius:var(--r-sm);flex:none;position:relative;
+  background:linear-gradient(150deg,var(--spec-lo),var(--brand) 55%,var(--spec-hi));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.brand .mark::after{content:"";position:absolute;inset:0;border-radius:var(--r-sm);background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.22) 3px 4px);mix-blend-mode:overlay}
+.brand small{display:block;font-family:var(--ui);font-weight:450;font-size:11px;color:var(--ink-3);letter-spacing:0;margin-top:-2px}
+.tb-spacer{flex:1}
+.seg{display:inline-flex;background:var(--surface-3);border-radius:var(--r-sm);padding:3px;gap:2px}
+.seg button{padding:6px 12px;border-radius:var(--r-xs);font-size:12.5px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.iconbtn{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink-2);border:1px solid var(--line);position:relative}
+.iconbtn:hover{background:var(--surface-3);color:var(--ink)}
+.seg .lbl-txt{}
+@media(max-width:560px){.seg .lbl-txt{display:none}.seg button{padding:7px 9px}}
+
+/* ——— Navigations-Carousels ——— */
+.navwrap{position:sticky;top:60px;z-index:35;background:var(--paper);border-bottom:1px solid var(--line)}
+.excludedLink{display:block;background:none;border:none;padding:0 var(--edge) 10px;font-size:11px;color:var(--ink-3);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+.excludedLink:hover{color:var(--brand-ink)}
+.sitefooter{margin-top:34px;padding:14px var(--edge) 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:11px;color:var(--ink-3);line-height:1.5}
+.sitefooter a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+.sitefooter a:hover{color:var(--brand-ink)}
+.carousel{position:relative}
+.cscroll{display:none;position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow);cursor:pointer;align-items:center;justify-content:center;z-index:2;padding:0}
+.cscroll:hover{background:var(--surface-3);color:var(--ink)}
+.cscroll-l{left:2px}
+.cscroll-r{right:2px}
+@media (hover:hover) and (pointer:fine){
+  .carousel.has-overflow-l .cscroll-l,.carousel.has-overflow-r .cscroll-r{display:flex}
+}
+.carousel::after{content:"";position:absolute;top:0;right:0;bottom:0;width:calc(var(--edge) + 14px);pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--paper))}
+.track{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:11px var(--edge);scroll-padding-left:var(--edge)}
+.track::-webkit-scrollbar{display:none}
+/* Zeile 1: Kategorien */
+.cat-track{padding-bottom:9px}
+.cattab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:500;color:var(--ink-2);border:1px solid transparent;white-space:nowrap;transition:.14s}
+.cattab:hover{background:var(--surface-3)}
+.cattab .cn{font-family:var(--mono);font-size:10px;color:var(--ink-4);font-weight:600}
+.cattab[aria-current="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+.cattab[aria-current="true"] .cn{color:var(--brand)}
+/* Zeile 2: Wirkstoffe */
+.ing-track{padding-top:3px;padding-bottom:12px}
+.ingtab{flex:none;scroll-snap-align:start;padding:8px 15px;border-radius:var(--r-pill);font-size:14px;font-weight:500;
+  color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);white-space:nowrap;transition:.14s;box-shadow:var(--shadow)}
+.ingtab:hover{border-color:var(--line-strong)}
+.ingtab[aria-current="true"]{background:var(--brand-solid);border-color:var(--brand-solid);color:#fff;box-shadow:0 4px 14px -4px color-mix(in srgb,var(--brand) 55%,transparent)}
+.ing-track.swap .ingtab{animation:fadein .32s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}}
+
+/* ——— Main ——— */
+.main{max-width:1080px;margin:0 auto;padding:24px var(--edge) calc(80px + var(--safe-b))}
+.wk-head{margin-bottom:20px}
+.wk-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.wk-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.wk-title{font-family:var(--disp);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.05;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wk-unit{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand-ink);background:var(--brand-wash);padding:4px 10px;border-radius:var(--r-xs);letter-spacing:-.02em}
+.wk-sub{color:var(--ink-2);font-size:14px;margin-top:10px;max-width:70ch}
+
+.dosebar{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 14px;margin:16px 0 10px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;font-family:var(--ui)}
+.dosebar:hover{border-color:var(--line-2);background:var(--surface-2)}
+.dosebar .db-lbl{font-size:11px;color:var(--ink-3)}
+.dosebar .db-val{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);margin-left:5px}
+.dosebar .db-filters{font-size:11.5px;color:var(--brand-ink);background:var(--brand-wash);padding:2px 8px;border-radius:var(--r-pill);margin-left:4px}
+.dosebar .db-chev{margin-left:auto;color:var(--ink-4);flex:none}
+.formrow{margin:0 0 14px}
+.formrow .h{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.formrow-legend{display:block;font-size:10.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-4);margin-top:2px}
+.formrow .strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.formrow .strip::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:7px 11px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow);text-align:left;transition:.12s}
+.fchip:hover{border-color:var(--line-strong)}
+.fchip .fn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fchip .fi{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.fchip .fi .pr{color:var(--ink-2);font-weight:600}
+.fchip.best{border-color:var(--tierA)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.fchip[aria-pressed="true"] .fn,.fchip[aria-pressed="true"] .fi,.fchip[aria-pressed="true"] .fi .pr{color:var(--surface)}
+.fchip .stepgauge{margin-top:4px}
+.fchip[aria-pressed="true"] .stepgauge .step{background:rgba(255,255,255,.25)}
+.tierdot{width:5px;height:5px;border-radius:50%;flex:none}
+.tierdot.tA{background:var(--tierA)}.tierdot.tB{background:var(--tierB)}.tierdot.tC{background:var(--tierC)}
+
+.insight{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:22px}
+.insight .ic{width:30px;height:30px;border-radius:var(--r-sm);flex:none;display:grid;place-items:center;background:var(--brand-wash);color:var(--brand-ink)}
+.insight h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.insight p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.insight b{color:var(--ink);font-family:var(--mono);font-weight:600}
+
+.list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+.specslegend{font-size:10.5px;color:var(--ink-4);margin:-4px 0 12px;line-height:1.5}
+.lh-right{display:flex;align-items:center;gap:8px}
+.list-head .t{font-family:var(--disp);font-size:13px;font-weight:600;color:var(--ink-2)}
+.list-head .t .cnt{color:var(--ink-4);font-family:var(--mono);font-weight:500}
+.sortsel{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3)}
+.sortsel select{font-family:var(--ui);font-size:12.5px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-xs);padding:6px 9px}
+
+/* ——— Cards ——— */
+.rows{display:flex;flex-direction:column;gap:10px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;width:100%;text-align:left}
+.pcard:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-1px)}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rankcol,var(--line-2))}
+.pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.pc-id{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.rank{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-4);padding-top:2px;min-width:20px}
+.rank.best{color:var(--price-lo)}
+.pc-name{font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.25}
+.pc-vendor{font-size:12px;color:var(--ink-3);margin-top:2px}
+.pc-pack{font-size:11px;color:var(--ink-4);margin-top:3px;font-family:var(--mono)}
+.pc-metric{text-align:right;flex:none}
+.pc-metric .num{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.pc-metric .unit{font-size:11px;color:var(--ink-3);font-weight:500;margin-top:3px;white-space:nowrap}
+.spectrum{margin:15px 0 13px}
+.stepgauge{display:flex;align-items:flex-end;gap:4px;height:26px;width:100%}
+.stepgauge .step{flex:1;min-width:0;border-radius:3px 3px 0 0;background:var(--surface-3)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.b{font-size:11px;font-weight:500;padding:3px 9px;border-radius:var(--r-xs);display:inline-flex;align-items:center;gap:5px;line-height:1.4;white-space:nowrap}
+.b .bd{width:5px;height:5px;border-radius:50%}
+.b-form{background:var(--surface-3);color:var(--ink-2);font-family:var(--mono);font-size:11px}
+.b-tierA{background:var(--tierA-wash);color:var(--tierA-ink);border:1.5px solid var(--tierA-ink)}.b-tierA .bd{background:var(--tierA)}
+.b-tierB{background:var(--tierB-wash);color:var(--tierB-ink)}.b-tierB .bd{background:var(--tierB)}
+.b-tierC{background:var(--tierC-wash);color:var(--tierC-ink);border:1.5px solid var(--tierC-ink)}.b-tierC .bd{background:var(--tierC)}
+.b-diet{background:var(--tierA-wash);color:var(--tierA-ink)}
+.b-add{background:var(--surface-3);color:var(--ink-2)}
+.b-warn{background:var(--warn-wash);color:var(--warn)}
+.b-epa{background:var(--brand-wash);color:var(--brand-ink);font-family:var(--mono);font-size:11px}
+.b-ghost{background:transparent;color:var(--ink-3);border:1px solid var(--line-2)}
+.pc-foot{display:flex;align-items:center;gap:18px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line-2)}
+.metriclet{display:flex;flex-direction:column;gap:1px}
+.metriclet .mk{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4)}
+.metriclet .mv{font-family:var(--mono);font-size:13px;font-weight:500}
+.pc-foot .go{margin-left:8px;font-size:12px;font-weight:600;color:var(--brand-ink);display:flex;align-items:center;gap:5px}
+.pinbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--r-xs);color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);cursor:pointer;transition:.12s}
+.pinbtn:hover{border-color:var(--line-strong);background:var(--surface-3)}
+.pinbtn.pinned{color:#fff;background:var(--brand-solid);border-color:var(--brand-solid)}
+.pc-foot .pinbtn{margin-left:auto}
+
+/* ——— Table ——— */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+thead th.r{text-align:right}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:.1s}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:none}
+td.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.t-metric{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:-.03em}
+.t-name{font-weight:600;font-size:14px}.t-vendor{font-size:11.5px;color:var(--ink-3)}
+.t-spec{width:120px}.t-spec .stepgauge{height:18px;gap:2.5px}
+.minitier{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+/* ——— Filter popover ——— */
+.scrim{position:fixed;inset:0;background:rgba(10,14,19,.5);opacity:0;pointer-events:none;transition:.25s;z-index:60;backdrop-filter:blur(2px)}
+.scrim.open{opacity:1;pointer-events:auto}
+.filterpop{position:fixed;top:66px;right:16px;z-index:70;width:min(360px,calc(100% - 32px));background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;transition:.2s;max-height:calc(100vh - 90px);display:flex;flex-direction:column}
+.filterpop.open{opacity:1;transform:none;pointer-events:auto}
+.fp-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}
+.fp-head h3{font-family:var(--disp);font-size:14px;font-weight:600}
+.fp-head .sub{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.fp-body{overflow-y:auto;padding:16px 18px}
+.fp-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:9px}
+.fld{margin-bottom:16px}
+.fld:last-child{margin-bottom:0}
+.fld > label{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:9px}
+.fld .val{font-family:var(--mono);font-size:12px;color:var(--brand-ink);font-weight:600;background:var(--brand-wash);padding:1px 7px;border-radius:var(--r-bar)}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--spec-lo),var(--brand));outline-offset:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--surface);border:2.5px solid var(--brand);box-shadow:var(--shadow);cursor:grab}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--surface);border:2.5px solid var(--brand);cursor:grab}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;font-weight:500;padding:6px 11px;border-radius:var(--r-pill);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);transition:.12s;white-space:nowrap}
+.chip:hover{border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn{flex:1;padding:10px;border-radius:var(--r-sm);font-size:13px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-ink)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2)}.btn-ghost:hover{background:var(--surface-3)}
+.btn-disabled{background:var(--surface-3);border:1px solid var(--line);color:var(--ink-4);cursor:not-allowed}
+
+/* ——— Drawer ——— */
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(460px,100%);background:var(--surface);z-index:70;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.1,1);box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dr-head{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dr-head .close{width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink-2);border:1px solid var(--line);flex:none}
+.dr-name{font-family:var(--disp);font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.dr-vendor{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.dr-body{overflow-y:auto;padding:22px;flex:1}
+.dr-hero{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:20px;position:relative;overflow:hidden}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px -10px rgba(16,23,32,.15);padding:10px var(--edge) calc(10px + var(--safe-b));transform:translateY(100%);transition:transform .25s cubic-bezier(.4,0,.1,1);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tray.show{transform:none}
+.tray-items{display:flex;gap:7px;overflow-x:auto;flex:1;min-width:0}
+.traychip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-radius:var(--r-pill);background:var(--surface-3);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.traychip b{color:var(--ink);font-weight:600}
+.traychip .x{width:18px;height:18px;border-radius:50%;border:none;background:var(--line-2);color:var(--ink);cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.traychip .x:hover{background:var(--warn);color:#fff}
+.tray-sum{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--ink-3);flex:none;white-space:nowrap}
+.tray-sum b{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-weight:600}
+.tray-sum .sep{color:var(--line-strong)}
+.tray-expand{flex:none;background:var(--brand-solid);color:#fff;border:none;padding:9px 16px;border-radius:var(--r-sm);font-size:12.5px;font-weight:600;cursor:pointer}
+body.has-tray .main{padding-bottom:96px}
+.stack-group{margin-bottom:18px}
+.stack-group-h{font-family:var(--disp);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.stack-row{display:flex;align-items:center;gap:10px;padding:9px 0}
+.stack-row .sr-name{flex:1;min-width:0}
+.stack-row .sr-name b{display:block;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack-row .sr-name span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.stack-row .sr-tier{flex:none}
+.stack-row .sr-num{flex:none;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);min-width:70px;text-align:right}
+.stack-row .sr-x{flex:none;width:26px;height:26px;border-radius:50%;border:none;background:none;color:var(--ink-4);cursor:pointer;display:grid;place-items:center}
+.stack-row .sr-x:hover{background:var(--warn-wash);color:var(--warn)}
+.stack-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--ink-2)}
+.stack-total b{font-family:var(--mono);font-size:17px;color:var(--ink);margin-left:8px}
+.dr-hero .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dr-hero .big{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-.05em;margin:6px 0 2px}
+.dr-hero .sub{font-size:12px;color:var(--ink-2)}
+.dr-hero .rankchip{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 9px;border-radius:var(--r-xs);background:var(--surface);border:1px solid var(--line)}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 0;margin-bottom:20px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;font-size:13px}
+.calc-row + .calc-row{border-top:1px solid var(--line)}
+.calc-row .cl{color:var(--ink-2)}.calc-row .cv{font-family:var(--mono);font-weight:500}
+.calc-row.tot{background:var(--surface-2)}.calc-row.tot .cl{font-weight:600;color:var(--ink)}.calc-row.tot .cv{font-weight:600;color:var(--brand-ink)}
+.dr-sec{margin-bottom:22px}
+.dr-sec-h{font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.dr-sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:9px 12px;font-size:13px}
+.kv dt{color:var(--ink-2)}.kv dd{font-family:var(--mono);text-align:right;font-weight:500;font-size:12.5px}
+.split{height:30px;border-radius:var(--r-sm);overflow:hidden;display:flex;font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;margin-bottom:8px}
+.split .seg-epa{background:var(--brand);display:grid;place-items:center}
+.split .seg-dha{background:var(--spec-lo);display:grid;place-items:center;color:#04322d}
+.split .seg-rest{background:var(--surface-3);color:var(--ink-3);display:grid;place-items:center}
+.gauge-track{height:9px;border-radius:var(--r-bar);position:relative;display:flex;overflow:visible}
+.gauge-zone{height:100%}
+.gauge-zone:first-child{border-radius:var(--r-bar) 0 0 var(--r-bar)}.gauge-zone:last-child{border-radius:0 var(--r-bar) var(--r-bar) 0}
+.gz-fresh{background:var(--ok)}.gz-good{background:#7FB13A}.gz-mid{background:#E0A048}.gz-bad{background:var(--warn)}
+.gauge-mark{position:absolute;top:50%;width:3px;height:17px;background:var(--ink);border-radius:2px;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surface);z-index:2}
+.gauge-scale{position:relative;height:14px;margin-top:5px;font-family:var(--mono);font-size:10px;color:var(--ink-4)}
+.gauge-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gauge-scale span:first-child{transform:none}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r-sm);font-size:12.5px;line-height:1.5}
+.callout.warn{background:var(--warn-wash);color:var(--warn)}.callout.warn b{font-weight:600}
+.dr-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+.btn-lg{padding:11px}
+
+.empty{text-align:center;padding:60px 20px;color:var(--ink-3);font-size:13px}
+.empty-sugg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.empty-sugg .chip{cursor:pointer}
+.empty-sugg .chip .n{color:var(--brand-ink);font-weight:600;margin-left:3px}
+.empty #emptyResetAll{cursor:pointer;margin-top:16px}
+
+/* ——— Formularfelder + Beitragen ——— */
+.contribbtn{display:flex;align-items:center;gap:7px;padding:0 13px;height:36px;border-radius:var(--r-sm);border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:600}
+.contribbtn:hover{background:var(--surface-3);color:var(--ink)}
+.contribbtn .lbl-txt{}
+@media(max-width:560px){.contribbtn{padding:0;width:36px;justify-content:center}.contribbtn .lbl-txt{display:none}}
+.drawer.wide{width:min(540px,100%)}
+.field{margin-bottom:15px}
+.field > label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.field .hint{font-size:11px;color:var(--ink-3);margin-top:5px;line-height:1.45}
+.field input[type=text],.field input[type=number],.field input[type=url],.field select,.contrib textarea{
+  width:100%;font-family:var(--ui);font-size:14px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px 12px;transition:.12s}
+.field input:focus,.field select:focus,.contrib textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-wash)}
+.field input::placeholder{color:var(--ink-4)}
+.contrib select{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B96A4' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.checkrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer;user-select:none}
+.checkrow input{width:17px;height:17px;accent-color:var(--brand)}
+.formchips{display:flex;flex-wrap:wrap;gap:6px}
+.formchip{font-size:12px;font-weight:500;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);font-family:var(--mono)}
+.formchip[aria-pressed="true"]{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
+.ctxnote{font-size:12px;color:var(--brand-ink);background:var(--brand-wash);border-radius:var(--r-sm);padding:9px 12px;margin-bottom:15px;line-height:1.5}
+.ctxnote b{font-weight:600}
+.prev-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.prev-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.prev-empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:22px;text-align:center;color:var(--ink-3);font-size:12.5px}
+.prev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.prev-name{font-weight:600;font-size:14px;line-height:1.25}.prev-vendor{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.prev-num{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.04em;color:var(--brand-ink);text-align:right;line-height:1}
+.prev-unit{font-size:10px;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+.cerr{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.cerr .e,.cerr .w{font-size:12px;padding:8px 11px;border-radius:var(--r-sm);line-height:1.45;display:flex;gap:7px}
+.cerr .e{background:var(--warn-wash);color:var(--warn)}
+.cerr .w{background:var(--surface-3);color:var(--ink-2)}
+.jsonbox{font-family:var(--mono);font-size:11.5px;line-height:1.5;min-height:120px;resize:vertical;white-space:pre;color:var(--ink)}
+.copyrow{display:flex;gap:9px;margin-top:11px}
+.miniok{font-size:11.5px;color:var(--ok);font-weight:600;margin-left:2px;opacity:0;transition:.2s}
+
+/* ——— Transparenz-Score · Warum-vorne · Reinstoff-Balken ——— */
+.tpill{font-family:var(--mono);font-size:10px;font-weight:600;padding:1.5px 6px;border-radius:var(--r-pill);margin-left:6px;white-space:nowrap}
+.tpill-pos{background:var(--tierA-wash);color:var(--tierA-ink)}
+.tpill-mid{background:#F4E6CC;color:#8A5A16}
+.tpill-low{background:var(--warn-wash);color:var(--warn)}
+.whyline{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:baseline;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-2)}
+.whyline .wk{font-weight:600;color:var(--price-lo);letter-spacing:.01em}
+.whyline .why-note-lbl{margin-left:auto;color:var(--ink-3);font-weight:500}
+.whyline .wchip{display:inline-flex;align-items:center;gap:4px}
+.whyline .wchip::before{content:"✓";color:var(--tierA);font-weight:700;font-size:11px}
+.whyline .wchip.warn::before{content:"–";color:var(--tierC-ink)}
+.why-list{display:flex;flex-direction:column;gap:8px}
+.why-row{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.why-row .ic{flex:none;font-weight:700;margin-top:-1px}
+.why-row.good .ic{color:var(--tierA)}.why-row.bad .ic{color:var(--ink-4)}
+.tscore{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.tscore-num{font-family:var(--mono);font-size:27px;font-weight:600;letter-spacing:-.04em;min-width:62px}
+.tscore-num.pos{color:var(--tierA)}.tscore-num.mid{color:#9A6B1E}.tscore-num.low{color:var(--warn)}
+.tscore-bar{flex:1;height:9px;border-radius:var(--r-bar);background:var(--surface-3);overflow:hidden}
+.tscore-fill{height:100%;border-radius:var(--r-bar);transition:width .3s}
+.tscore-fill.pos{background:var(--tierA)}.tscore-fill.mid{background:#D9A441}.tscore-fill.low{background:var(--warn)}
+.tcrit{display:flex;flex-direction:column;gap:7px}
+.tcrit-row{display:flex;gap:9px;align-items:center;font-size:12.5px}
+.tcrit-row .ic{flex:none;font-weight:700}
+.tcrit-row.yes{color:var(--ink-2)}.tcrit-row.yes .ic{color:var(--tierA)}
+.tcrit-row.no{color:var(--ink-4)}.tcrit-row.no .ic{color:var(--ink-4)}
+.glossef{display:flex;align-items:center;gap:10px;margin-top:9px}
+.glossef .stepgauge{max-width:190px}
+.efbar-lbl{font-family:var(--mono);font-size:11px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+.efnote{font-size:11px;color:var(--ink-3);line-height:1.5;margin:2px 0 14px}
+
+/* ——— Insight-Ton + Wirkstoff-Info/Glossar ——— */
+.insight.pos{border-left-color:var(--tierA)}.insight.pos .ic{background:var(--tierA-wash);color:var(--tierA-ink)}
+.insight.neutral{border-left-color:var(--ink-4)}.insight.neutral .ic{background:var(--surface-3);color:var(--ink-2)}
+.infobtn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:600}
+.infobtn:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-wash)}
+.gloss-take{display:flex;gap:10px;align-items:flex-start;background:var(--brand-wash);border-radius:var(--r-sm);padding:12px 14px;font-size:12.5px;color:var(--brand-ink);line-height:1.5;margin-bottom:20px}
+.gloss-take b{font-weight:600}.gloss-take svg{flex:none;margin-top:1px}
+.glist{display:flex;flex-direction:column}
+.grow{padding:13px 0;border-top:1px solid var(--line)}.grow:first-child{border-top:none;padding-top:2px}
+.grow-h{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.grow-h .fname{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:-.02em}
+.grow p{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.glegend{display:flex;flex-direction:column;gap:9px}
+.glegend .lr{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.gloss-disc{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+
+.miniok.show{opacity:1}
+
+@media(max-width:900px){
+  :root{--edge:20px}
+  .main{padding:18px var(--edge) 60px}.wk-title{font-size:24px}
+  .pc-metric .num{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.rows .pcard{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+html.no-anim .rows .pcard{animation:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;animation:none!important;transition:none!important}
+  body{background:#fff;color:#0F1720}
+  .topbar,.navwrap,.formrow,.scrim,.drawer,.filterpop,.tb-spacer,.tray,.specslegend,.sitefooter{display:none!important}
+  #glossBtn,.list-head .sortsel,.pc-foot .go,.tpill,.pinbtn{display:none!important}
+  .dosebar{cursor:default;background:none;border:none;padding:0 0 10px;pointer-events:none}
+  .dosebar .db-chev,.dosebar .db-filters{display:none}
+  body.has-tray .main{padding-bottom:0}
+  .main{padding:0 12px}
+  .wk-head{margin-top:0}
+  .pcard{border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid;cursor:default;background:#fff}
+  .pcard:hover{transform:none}
+  .rank{color:#0F1720!important}
+  .rank.best{color:var(--price-lo)!important}
+  .pc-metric .num{color:#0F1720!important}
+  .spectrum{display:none}
+  .whyline{border-top:1px solid #ccc}
+  table{width:100%}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  .empty-sugg{display:none}
+  #printStamp{display:block!important;font-size:10px;color:#8B96A4;margin-top:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="mark"></div><div>Supparent</div></div>
+  <div class="tb-spacer"></div>
+  <div class="seg" aria-label="Ansicht">
+    <button id="viewCards" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg><span class="lbl-txt">Karten</span></button>
+    <button id="viewTable" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 12h18M3 19h18M9 5v14"/></svg><span class="lbl-txt">Tabelle</span></button>
+  </div>
+  <button class="contribbtn" id="contribBtn" aria-label="Produkt beitragen">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 5v14M5 12h14"/></svg><span class="lbl-txt">Beitragen</span>
+  </button>
+  <button class="iconbtn" id="themeBtn" aria-label="Design wechseln">
+    <svg id="ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    <svg id="ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+  </button>
+</header>
+
+<div class="navwrap">
+  <div class="carousel">
+    <button class="cscroll cscroll-l" data-t="catTrack" aria-label="Kategorien nach links scrollen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="track cat-track" id="catTrack" aria-label="Kategorie"></div>
+    <button class="cscroll cscroll-r" data-t="catTrack" aria-label="Kategorien nach rechts scrollen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="carousel">
+    <button class="cscroll cscroll-l" data-t="ingTrack" aria-label="Wirkstoffe nach links scrollen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="track ing-track" id="ingTrack" aria-label="Wirkstoff"></div>
+    <button class="cscroll cscroll-r" data-t="ingTrack" aria-label="Wirkstoffe nach rechts scrollen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <button class="excludedLink" id="excludedBtn">Wirkstoff nicht dabei? →</button>
+</div>
+
+<main class="main">
+  <div class="wk-head">
+    <div class="wk-eyebrow"><span class="dot"></span><span id="wkCat"></span></div>
+    <h1 class="wk-title"><span id="wkTitle"></span><span class="wk-unit mono" id="wkUnit"></span></h1>
+    <p class="wk-sub" id="wkSub"></p>
+    <button class="infobtn" id="glossBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Wirkstoff-Info &amp; Formen</button>
+  </div>
+  <button class="dosebar" id="doseBar" aria-haspopup="dialog"></button>
+  <div class="formrow" id="formrow"></div>
+  <div class="insight" id="insight" style="display:none">
+    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z"/><path d="M9 21h6"/></svg></div>
+    <div><h4 id="insightH"></h4><p id="insightP"></p></div>
+  </div>
+  <div class="list-head">
+    <div class="t">Produkte <span class="cnt" id="listCnt"></span></div>
+    <div class="lh-right">
+    <button class="pinbtn" id="printBtn" title="Liste drucken" aria-label="Liste drucken"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6v-8z"/></svg></button>
+    <div class="sortsel"><label for="sort">Sortieren</label>
+      <select id="sort">
+        <option value="perUnit">Bester Grundpreis</option>
+        <option value="price">Günstigste Packung</option>
+        <option value="price_desc">Teuerste Packung</option>
+        <option value="days_desc">Längste Reichweite</option>
+        <option value="days_asc">Kürzeste Reichweite</option>
+      </select>
+    </div>
+    </div>
+  </div>
+  <div class="specslegend" id="specsLegend"></div>
+  <div id="viewport"></div>
+  <div id="printStamp" style="display:none"></div>
+  <footer class="sitefooter">
+    <span>Supparent — Open Source (MIT), kein Affiliate, kein Tracking. Alle Produktdaten sind derzeit <b>Demonstrationsdaten</b>.</span>
+    <span class="sf-links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://github.com/EddyGCODE/Supparent" rel="noopener">GitHub</a></span>
+  </footer>
+</main>
+<div class="tray" id="tray" role="region" aria-label="Vergleichs-Tray" aria-live="polite"></div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="filterpop" id="filterpop" role="dialog" aria-modal="true" aria-label="Filter &amp; Einstellungen" aria-hidden="true" inert>
+  <div class="fp-head"><div><h3>Analyse-Filter</h3><div class="sub" id="fpResult"></div></div>
+    <button class="iconbtn" id="fpClose" aria-label="Schließen" style="width:30px;height:30px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fp-body">
+    <div class="fld"><label>Vergleichsdosis <span class="val mono" id="doseVal"></span></label><input type="range" id="dose"></div>
+    <div class="fld"><label>Pulver erst empfehlen ab <span class="val mono" id="pthreshVal"></span></label><input type="range" id="pthresh" min="5" max="50" step="5"><div class="hint" style="margin-top:7px;font-size:11px;color:var(--ink-3);line-height:1.45">Unter dieser Ersparnis rät der Hinweis oben zur bequemeren Kapsel.</div></div>
+    <div class="fld hint" style="font-size:11.5px;color:var(--ink-3);line-height:1.5">Chemische Form filtern: Chips direkt unter dem Wirkstoff-Titel.</div>
+    <div class="fld"><label>Darreichung</label><div class="chips" id="fmtChips"></div></div>
+    <div class="fld"><label>Zusatzstoffe höchstens</label><div class="chips" id="addChips"></div></div>
+    <div class="fld"><label>Ernährungsform</label><div class="chips" id="dietChips"></div></div>
+  </div>
+  <div class="fp-foot"><button class="btn btn-ghost" id="fpReset">Zurücksetzen</button><button class="btn btn-primary" id="fpApply">Anwenden</button></div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Produktdetails" aria-hidden="true" inert></aside>
+<aside class="drawer wide contrib" id="contribDrawer" role="dialog" aria-modal="true" aria-label="Produkt beitragen" aria-hidden="true" inert></aside>
+<aside class="drawer wide" id="glossDrawer" role="dialog" aria-modal="true" aria-label="Wirkstoff-Glossar" aria-hidden="true" inert></aside>
+<aside class="drawer wide" id="excludedDrawer" role="dialog" aria-modal="true" aria-label="Warum fehlen manche Wirkstoffe" aria-hidden="true" inert></aside>
+<aside class="drawer wide" id="stackDrawer" role="dialog" aria-modal="true" aria-label="Vergleich und Stack" aria-hidden="true" inert></aside>
+
+<script>
+/* ——— Daten: 5 Kategorien, 16 Wirkstoffe ——— */
+const CATS=[
+  {key:"min",label:"Mineralien",ings:["magnesium","calcium","kalium","zink","eisen","selen","jod"]},
+  {key:"vit",label:"Vitamine",ings:["vitd","vitc","b12","folat","cholin"]},
+  {key:"amino",label:"Aminosäuren",ings:["theanin","citrullin","nac","taurin","glycin","arginin","eaa"]},
+  {key:"sport",label:"Sport & Protein",ings:["protein","creatin","kollagen"]},
+  {key:"fat",label:"Fettsäuren & Coenzyme",ings:["omega3","coq10"]},
+  {key:"aging",label:"Healthy Aging",ings:["spermidin","hyaluron"]},
+  {key:"gut",label:"Darm & Schlaf",ings:["probiotika","melatonin"]},
+];
+// P: tier wird NICHT gesetzt — es wird aus formTier[form] abgeleitet (tierOf).
+const P=(name,vendor,price,count,unit,perItem,format,form,add,diet,extra)=>Object.assign({name,vendor,price,count,unit,perItem,format,forms:[form],add,diet:diet||undefined},extra||{});
+const DB={
+  magnesium:{label:"Magnesium",cat:"Mineralien",doseUnit:"mg",unitLabel:"g elementar",unitShort:"g elem.",unitDiv:1000,doseMin:100,doseMax:800,doseStep:50,doseDefault:400,
+    forms:["Bisglycinat","Malat","Citrat","Taurat","Oxid"],
+    formTier:{Bisglycinat:"A",Malat:"B",Citrat:"B",Taurat:"A",Oxid:"C"},
+    sub:"Normalisiert auf elementares Magnesium, nicht auf die Verbindungsmasse. „400 mg Citrat“ sind nur ~16 % elementar — das Ranking rechnet das heraus.",
+    products:[
+      P("Magnesiumbisglycinat Pulver","pure-nutrition.de",19.90,250,"g",140,"Pulver","Bisglycinat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Magnesiumbisglycinat 180","natural-elements",23.99,180,"Kaps.",100,"Kapsel","Bisglycinat",1,["vegan","vegetarian","gelatin_free"]),
+      P("Magnesiummalat Kapseln","esn.com",21.90,120,"Kaps.",90,"Kapsel","Malat",1,["vegan","vegetarian","gelatin_free"]),
+      P("Magnesiumcitrat 200","dm.de",9.95,120,"Kaps.",64,"Kapsel","Citrat",1,["vegetarian"]),
+      P("Magnesium Taurat","natugena.de",27.90,120,"Kaps.",100,"Kapsel","Taurat",0,["vegan","vegetarian","gelatin_free"],{flag:"100 mg elementar aus reinem Taurat wären ~1.111 mg Verbindung je Kapsel — Deklaration prüfen."}),
+      P("Magnesiumoxid Tabletten","drogerie.de",5.95,200,"Tab.",121,"Tablette","Oxid",2,["vegetarian"]),
+    ]},
+  calcium:{label:"Calcium",cat:"Mineralien",doseUnit:"mg",unitLabel:"g elementar",unitShort:"g elem.",unitDiv:1000,doseMin:200,doseMax:1200,doseStep:100,doseDefault:500,
+    forms:["Hydroxyapatit","Citrat","Gluconat","Carbonat"],
+    formTier:{Hydroxyapatit:"A",Citrat:"B",Gluconat:"C",Carbonat:"C"},
+    sub:"Elementares Calcium zählt: Carbonat liefert ~40 %, Citrat ~21 %. Citrat ist besser verträglich, Hydroxyapatit gut verfügbar — aber teurer pro elementarem Gramm.",
+    products:[
+      P("Calcium Citrat Pulver","pure-nutrition.de",19.90,300,"g",200,"Pulver","Citrat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Calciumcitrat Kapseln","natural-elements",14.90,120,"Kaps.",130,"Kapsel","Citrat",1,["vegetarian"]),
+      P("Calcium Hydroxyapatit","natugena.de",24.90,120,"Kaps.",120,"Kapsel","Hydroxyapatit",0),
+      P("Calciumcarbonat Tabletten","drogerie.de",6.95,200,"Tab.",240,"Tablette","Carbonat",2,["vegetarian"]),
+    ]},
+  kalium:{label:"Kalium",cat:"Mineralien",doseUnit:"mg",unitLabel:"g elementar",unitShort:"g elem.",unitDiv:1000,doseMin:200,doseMax:2000,doseStep:100,doseDefault:1000,
+    forms:["Citrat","Chlorid","Gluconat"],
+    formTier:{Citrat:"B",Chlorid:"B",Gluconat:"C"},
+    sub:"Citrat liefert ~38 % elementares Kalium, Gluconat nur ~17 %. Bei gleicher Kapselgröße macht die Form den größten Preisunterschied.",
+    products:[
+      P("Kalium Citrat Pulver","pure-nutrition.de",15.90,250,"g",330,"Pulver","Citrat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Kaliumchlorid Pulver","esn.com",13.90,300,"g",520,"Pulver","Chlorid",0,["vegan","vegetarian","gelatin_free"]),
+      P("Kaliumcitrat Kapseln","natural-elements",16.90,120,"Kaps.",200,"Kapsel","Citrat",1,["vegan","vegetarian","gelatin_free"]),
+      P("Kaliumgluconat Kapseln","dm.de",12.90,180,"Kaps.",90,"Kapsel","Gluconat",1,["vegetarian"]),
+    ]},
+  zink:{label:"Zink",cat:"Mineralien",doseUnit:"mg",unitLabel:"g elementar",unitShort:"g elem.",unitDiv:1000,doseMin:10,doseMax:50,doseStep:5,doseDefault:25,
+    forms:["Bisglycinat","Picolinat","Citrat","Gluconat","Oxid"],
+    formTier:{Bisglycinat:"A",Picolinat:"A",Citrat:"B",Gluconat:"B",Oxid:"C"},
+    sub:"Bisglycinat und Picolinat sind gut verfügbare Chelate; Gluconat ist günstiger und meist ausreichend; Oxid schlecht löslich. Kennzahl je Gramm elementares Zink.",
+    products:[
+      P("Zinkbisglycinat","natural-elements",12.90,120,"Kaps.",25,"Kapsel","Bisglycinat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Zink Picolinat","pure-nutrition.de",15.90,180,"Kaps.",22,"Kapsel","Picolinat",1,["vegan","vegetarian","gelatin_free"]),
+      P("Zinkcitrat Kapseln","natugena.de",13.90,120,"Kaps.",25,"Kapsel","Citrat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Zinkgluconat Tabletten","drogerie.de",5.95,200,"Tab.",15,"Tablette","Gluconat",2,["vegetarian"]),
+      P("Zinkoxid Tabletten","drogerie.de",4.95,200,"Tab.",25,"Tablette","Oxid",2,["vegetarian"]),
+    ]},
+  eisen:{label:"Eisen",cat:"Mineralien",doseUnit:"mg",unitLabel:"g elementar",unitShort:"g elem.",unitDiv:1000,doseMin:10,doseMax:60,doseStep:5,doseDefault:20,
+    forms:["Bisglycinat","Fumarat","Gluconat","Sulfat"],
+    formTier:{Bisglycinat:"A",Fumarat:"B",Gluconat:"B",Sulfat:"C"},
+    sub:"Bisglycinat (Chelat) ist magenschonender als Sulfat oder Gluconat. Achtung: Manche Hersteller rechnen mit Komplexmasse statt elementarem Eisen.",
+    products:[
+      P("Eisenbisglycinat Pulver","pure-nutrition.de",19.90,100,"g",40,"Pulver","Bisglycinat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Eisenbisglycinat Kapseln","natural-elements",16.90,120,"Kaps.",25,"Kapsel","Bisglycinat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Eisenfumarat Kapseln","natugena.de",12.90,120,"Kaps.",30,"Kapsel","Fumarat",1,["vegetarian"]),
+      P("Eisengluconat Tabletten","drogerie.de",8.90,100,"Tab.",21,"Tablette","Gluconat",1,["vegetarian"]),
+    ]},
+  selen:{label:"Selen",cat:"Mineralien",doseUnit:"µg",unitLabel:"mg elementar",unitShort:"mg elem.",unitDiv:1000,doseMin:50,doseMax:200,doseStep:25,doseDefault:100,
+    forms:["Selenomethionin","Selenhefe","Natriumselenit"],
+    formTier:{Selenomethionin:"A",Selenhefe:"B",Natriumselenit:"C"},
+    sub:"Normalisiert auf elementares Selen. Nahrungsergänzungen deklarieren µg meist schon als elementares Selen — das Ranking vergleicht genau diese µg pro Euro, unabhängig von der Verbindung.",
+    products:[
+      P("Selenomethionin 200 µg","natural-elements",12.90,120,"Kaps.",200,"Kapsel","Selenomethionin",0,["vegan","vegetarian","gelatin_free"]),
+      P("Selenomethionin 100 µg","pure-nutrition.de",9.90,180,"Kaps.",100,"Kapsel","Selenomethionin",1,["vegan","vegetarian","gelatin_free"]),
+      P("Selen-Hefe 100 µg","natugena.de",14.90,90,"Kaps.",100,"Kapsel","Selenhefe",0,["vegan","vegetarian","gelatin_free"]),
+      P("Natriumselenit 50 µg","drogerie.de",5.95,100,"Tab.",50,"Tablette","Natriumselenit",2,["vegetarian"]),
+    ]},
+  jod:{label:"Jod",cat:"Mineralien",doseUnit:"µg",unitLabel:"mg elementar",unitShort:"mg elem.",unitDiv:1000,doseMin:100,doseMax:200,doseStep:25,doseDefault:150,
+    forms:["Kaliumiodid","Kaliumiodat"],
+    formTier:{Kaliumiodid:"B",Kaliumiodat:"B"},
+    sub:"Beide Formen sind anorganisch und praktisch vollständig verfügbar — hier gibt es kein A/C-Qualitätsgefälle, nur den Preis pro µg Jod. Kelp/Algen fehlen bewusst: dort schwankt der Jodgehalt zu stark (siehe „Wirkstoff nicht dabei?“).",
+    products:[
+      P("Jod 200 µg Kaliumiodid","natural-elements",8.90,120,"Kaps.",200,"Kapsel","Kaliumiodid",0,["vegan","vegetarian","gelatin_free"]),
+      P("Kaliumiodid 150 µg","dm.de",4.95,150,"Tab.",150,"Tablette","Kaliumiodid",1,["vegetarian"]),
+      P("Jodid 100 µg","drogerie.de",3.95,100,"Tab.",100,"Tablette","Kaliumiodid",2,["vegetarian"]),
+      P("Jod aus Kaliumiodat 150 µg","natugena.de",9.90,90,"Kaps.",150,"Kapsel","Kaliumiodat",0,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  vitd:{label:"Vitamin D3",cat:"Vitamine",doseUnit:"IE",unitLabel:"100.000 IE",unitShort:"100k IE",unitDiv:100000,doseMin:1000,doseMax:5000,doseStep:500,doseDefault:2000,
+    forms:["D3 (Cholecalciferol)","D2 (Ergocalciferol)"],
+    formTier:{"D3 (Cholecalciferol)":"A","D2 (Ergocalciferol)":"C"},
+    sub:"D3 (Cholecalciferol) hebt den Spiegel wirksamer als das pflanzliche D2. Vitamin D ist billig pro Einheit — Darreichung (Öl verbessert die Aufnahme) und Zusätze entscheiden mehr als der Preis.",
+    products:[
+      P("Vitamin D3 Tropfen in Öl","norsan.de",14.90,640,"Tropfen",1000,"Öl","D3 (Cholecalciferol)",0,["vegetarian"]),
+      P("Vitamin D3 2000 Kapseln","dm.de",9.90,120,"Kaps.",2000,"Kapsel","D3 (Cholecalciferol)",1,["vegetarian"]),
+      P("Vitamin D3 5000 hochdosiert","natural-elements",12.90,90,"Kaps.",5000,"Kapsel","D3 (Cholecalciferol)",1,["vegetarian"]),
+      P("Vitamin D2 vegan","vegan-nutrition.de",11.90,90,"Kaps.",1000,"Kapsel","D2 (Ergocalciferol)",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  vitc:{label:"Vitamin C",cat:"Vitamine",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:250,doseMax:2000,doseStep:250,doseDefault:1000,
+    forms:["Liposomal","Calciumascorbat (gepuffert)","Ascorbinsäure"],
+    formTier:{"Liposomal":"A","Calciumascorbat (gepuffert)":"A","Ascorbinsäure":"B"},
+    sub:"Reine Ascorbinsäure ist am günstigsten; gepufferte (Calciumascorbat) und liposomale Formen sind magenfreundlicher bzw. besser verfügbar, aber teurer pro Gramm.",
+    products:[
+      P("Vitamin C Pulver","pure-nutrition.de",12.90,250,"g",1000,"Pulver","Ascorbinsäure",0,["vegan","vegetarian","gelatin_free"]),
+      P("Vitamin C gepuffert","natural-elements",16.90,120,"Kaps.",500,"Kapsel","Calciumascorbat (gepuffert)",1,["vegan","vegetarian","gelatin_free"]),
+      P("Liposomales Vitamin C","natugena.de",24.90,90,"Kaps.",500,"Kapsel","Liposomal",1,["vegan","vegetarian","gelatin_free"]),
+      P("Vitamin C Tabletten","drogerie.de",5.95,200,"Tab.",500,"Tablette","Ascorbinsäure",2,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  b12:{label:"Vitamin B12",cat:"Vitamine",doseUnit:"µg",unitLabel:"10.000 µg",unitShort:"10k µg",unitDiv:10000,doseMin:250,doseMax:1000,doseStep:250,doseDefault:500,
+    forms:["Methylcobalamin","Adenosylcobalamin","Hydroxocobalamin","Cyanocobalamin"],
+    formTier:{Methylcobalamin:"A",Adenosylcobalamin:"A",Hydroxocobalamin:"A",Cyanocobalamin:"C"},
+    sub:"Aktive Coenzym-Formen (Methyl-, Adenosyl-, Hydroxocobalamin) sind direkt verwertbar; Cyanocobalamin ist synthetisch, günstig und muss erst umgewandelt werden. Die Kennzahl zeigt, was die aktive Form kostet.",
+    products:[
+      P("B12 Methyl + Adenosyl Komplex","natural-elements",18.90,120,"Kaps.",1000,"Kapsel","Methylcobalamin",0,["vegan","vegetarian","gelatin_free"]),
+      P("B12 Adenosylcobalamin","natugena.de",19.90,90,"Kaps.",1000,"Kapsel","Adenosylcobalamin",1,["vegan","vegetarian","gelatin_free"]),
+      P("B12 Methylcobalamin 1000","pure-nutrition.de",13.90,90,"Tab.",1000,"Tablette","Methylcobalamin",1,["vegan","vegetarian","gelatin_free"]),
+      P("B12 Hydroxocobalamin Tropfen","norsan.de",16.90,600,"Tropfen",200,"Öl","Hydroxocobalamin",0,["vegan","vegetarian","gelatin_free"]),
+      P("B12 Cyanocobalamin 500","dm.de",6.90,120,"Tab.",500,"Tablette","Cyanocobalamin",2,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  folat:{label:"Folat",cat:"Vitamine",doseUnit:"µg",unitLabel:"10.000 µg",unitShort:"10k µg",unitDiv:10000,doseMin:200,doseMax:800,doseStep:100,doseDefault:400,
+    forms:["5-MTHF (aktiv)","Folsäure (synthetisch)"],
+    formTier:{"5-MTHF (aktiv)":"A","Folsäure (synthetisch)":"B"},
+    sub:"5-MTHF ist die direkt verwertbare, aktive Form und für Menschen mit MTHFR-Varianten sinnvoll; Folsäure ist synthetisch, günstig und wird im Körper umgewandelt.",
+    products:[
+      P("Folat 5-MTHF","natural-elements",15.90,90,"Kaps.",400,"Kapsel","5-MTHF (aktiv)",0,["vegan","vegetarian","gelatin_free"]),
+      P("Folat 5-MTHF Komplex","pure-nutrition.de",17.90,120,"Kaps.",800,"Kapsel","5-MTHF (aktiv)",1,["vegan","vegetarian","gelatin_free"]),
+      P("Folsäure Tabletten","drogerie.de",4.90,200,"Tab.",400,"Tablette","Folsäure (synthetisch)",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  cholin:{label:"Cholin",cat:"Vitamine",doseUnit:"mg",unitLabel:"g Cholin",unitShort:"g Cholin",unitDiv:1000,doseMin:250,doseMax:1000,doseStep:50,doseDefault:500,
+    forms:["Alpha-GPC","Citicolin","Bitartrat"],
+    formTier:{"Alpha-GPC":"A","Citicolin":"A",Bitartrat:"B"},
+    sub:"Normalisiert auf den reinen Cholin-Anteil (wie bei Mineralien auf das Element). Wichtig: Alpha-GPC und Citicolin liefern Cholin PLUS einen zusätzlichen Baustein (Glycerophosphat bzw. Cytidin) — der Preis pro mg Cholin unterschätzt sie also eher, als dass er sie schlechtredet. Er ist ein ehrlicher unterer Vergleichswert, keine Aussage über den Nutzen der Extra-Bausteine.",
+    products:[
+      P("Alpha-GPC 300 mg","natural-elements",24.90,90,"Kaps.",120,"Kapsel","Alpha-GPC",0,["vegan","vegetarian","gelatin_free"],{flag:"120 mg Cholin = ~300 mg Alpha-GPC (≈40 %). Deklaration prüfen: Verbindungsmasse vs. Cholin-Anteil."}),
+      P("Citicolin (Cognizin) 250 mg","pure-nutrition.de",29.90,60,"Kaps.",53,"Kapsel","Citicolin",0,["vegan","vegetarian","gelatin_free"],{flag:"53 mg Cholin = ~250 mg Citicolin (≈21 %). Der niedrige Cholin-Anteil ist normal — Citicolin liefert zusätzlich Cytidin."}),
+      P("Cholinbitartrat 500 mg","esn.com",14.90,120,"Kaps.",205,"Kapsel","Bitartrat",1,["vegan","vegetarian","gelatin_free"]),
+      P("Cholinbitartrat Pulver","pure-nutrition.de",19.90,250,"g",410,"Pulver","Bitartrat",0,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  theanin:{label:"L-Theanin",cat:"Aminosäuren",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:100,doseMax:400,doseStep:50,doseDefault:200,
+    forms:["Suntheanine","L-Theanin"],
+    formTier:{"Suntheanine":"A","L-Theanin":"A"},
+    sub:"L-Theanin ist ein Reinstoff ohne Salze; Suntheanine ist eine patentierte, enantiomerenreine Variante. Hier zählen fast nur Preis pro Gramm und Zusätze.",
+    products:[
+      P("L-Theanin Pulver","pure-nutrition.de",19.90,100,"g",1000,"Pulver","L-Theanin",0,["vegan","vegetarian","gelatin_free"]),
+      P("L-Theanin Kapseln","natural-elements",16.90,120,"Kaps.",200,"Kapsel","L-Theanin",1,["vegan","vegetarian","gelatin_free"]),
+      P("Suntheanine Kapseln","natugena.de",22.90,90,"Kaps.",200,"Kapsel","Suntheanine",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  citrullin:{label:"L-Citrullin",cat:"Aminosäuren",doseUnit:"g",unitLabel:"kg",unitShort:"kg",unitDiv:1000,doseMin:3,doseMax:10,doseStep:1,doseDefault:6,
+    forms:["L-Citrullin","Citrullin-Malat"],
+    formTier:{"L-Citrullin":"A","Citrullin-Malat":"B"},
+    sub:"Reines L-Citrullin vs. Citrullin-Malat (2:1): Malat enthält nur ~67 % Citrullin. Das Ranking rechnet auf reines Citrullin um.",
+    products:[
+      P("L-Citrullin Pulver","pure-nutrition.de",19.90,500,"g",1.0,"Pulver","L-Citrullin",0,["vegan","vegetarian","gelatin_free"]),
+      P("Citrullin-Malat Pulver","esn.com",17.90,500,"g",0.67,"Pulver","Citrullin-Malat",0,["vegan","vegetarian","gelatin_free"]),
+      P("L-Citrullin Kapseln","natural-elements",22.90,180,"Kaps.",750,"Kapsel","L-Citrullin",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  nac:{label:"NAC",cat:"Aminosäuren",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:300,doseMax:1200,doseStep:100,doseDefault:600,
+    forms:["NAC"],
+    formTier:{"NAC":"B"},
+    sub:"N-Acetyl-Cystein als Reinstoff — Preis pro Gramm und Zusatzstoffe sind die einzigen echten Unterschiede.",
+    products:[
+      P("NAC Pulver","pure-nutrition.de",19.90,200,"g",1000,"Pulver","NAC",0,["vegan","vegetarian","gelatin_free"]),
+      P("NAC 600 Kapseln","natural-elements",14.90,120,"Kaps.",600,"Kapsel","NAC",1,["vegan","vegetarian","gelatin_free"]),
+      P("NAC 900 Kapseln","dm.de",17.90,90,"Kaps.",900,"Kapsel","NAC",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  protein:{label:"Protein",cat:"Sport & Protein",doseUnit:"g",unitLabel:"kg Protein",unitShort:"kg Prot.",unitDiv:1000,doseMin:20,doseMax:50,doseStep:5,doseDefault:30,
+    forms:["Isolat","Hydrolysat","Konzentrat","Casein","Mehrkomponenten","Pflanzlich"],
+    formTier:{Isolat:"A",Hydrolysat:"A",Konzentrat:"B",Casein:"B",Mehrkomponenten:"B",Pflanzlich:"B"},
+    sub:"Normalisiert auf tatsächliches Protein je kg Pulver. Isolat und Hydrolysat sind hochrein und schnell, Konzentrat günstiger, Casein langsam, pflanzlich meist etwas proteinärmer je Gramm.",
+    products:[
+      P("Whey Isolat Neutral","esn.com",34.90,1000,"g",0.90,"Pulver","Isolat",0,["vegetarian"]),
+      P("Whey Hydrolysat","esn.com",39.90,1000,"g",0.88,"Pulver","Hydrolysat",0,["vegetarian"]),
+      P("Whey Konzentrat Neutral","esn.com",24.90,1000,"g",0.78,"Pulver","Konzentrat",1,["vegetarian"]),
+      P("Casein Micellar","natural-elements",29.90,1000,"g",0.82,"Pulver","Casein",1,["vegetarian"]),
+      P("Mehrkomponenten-Protein","esn.com",27.90,1000,"g",0.80,"Pulver","Mehrkomponenten",1,["vegetarian"]),
+      P("Veganes Protein Erbse/Reis","vegan-nutrition.de",27.90,1000,"g",0.75,"Pulver","Pflanzlich",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  creatin:{label:"Creatin",cat:"Sport & Protein",doseUnit:"g",unitLabel:"kg",unitShort:"kg",unitDiv:1000,doseMin:3,doseMax:10,doseStep:1,doseDefault:5,
+    forms:["Monohydrat","Creapure","HCl","Kre-Alkalyn"],
+    formTier:{Monohydrat:"A",Creapure:"A",HCl:"B","Kre-Alkalyn":"B"},
+    sub:"Monohydrat ist ~100 % Creatin und der Goldstandard; Creapure ist markenzertifiziertes Monohydrat. HCl und Kre-Alkalyn sind teurer ohne belegten Mehrwert. Kapseln kosten pro Gramm deutlich mehr.",
+    products:[
+      P("Creatin Monohydrat Pulver","esn.com",19.90,500,"g",1.0,"Pulver","Monohydrat",0,["vegan","vegetarian","gelatin_free"]),
+      P("Creapure Pulver","pure-nutrition.de",24.90,500,"g",1.0,"Pulver","Creapure",0,["vegan","vegetarian","gelatin_free"]),
+      P("Creatin HCl Pulver","natural-elements",27.90,250,"g",1.0,"Pulver","HCl",0,["vegan","vegetarian","gelatin_free"]),
+      P("Kre-Alkalyn Kapseln","natugena.de",29.90,240,"Kaps.",750,"Kapsel","Kre-Alkalyn",1,["vegan","vegetarian","gelatin_free"]),
+      P("Creatin Monohydrat Kapseln","natural-elements",22.90,240,"Kaps.",750,"Kapsel","Monohydrat",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  kollagen:{label:"Kollagen",cat:"Sport & Protein",doseUnit:"g",unitLabel:"kg",unitShort:"kg",unitDiv:1000,doseMin:5,doseMax:20,doseStep:1,doseDefault:10,
+    forms:["Marin","Peptide (Rind)"],
+    formTier:{"Marin":"A","Peptide (Rind)":"B"},
+    sub:"Kollagenpeptide sind pro Gramm meist günstiger als Ampullen oder Kapseln, die dieselben Peptide teurer verpacken. Marines Kollagen gilt als etwas besser verfügbar.",
+    products:[
+      P("Kollagen Peptide Pulver","pure-nutrition.de",24.90,400,"g",0.90,"Pulver","Peptide (Rind)",0),
+      P("Marines Kollagen Pulver","natugena.de",29.90,300,"g",0.90,"Pulver","Marin",0),
+      P("Kollagen Kapseln","natural-elements",27.90,180,"Kaps.",600,"Kapsel","Peptide (Rind)",1),
+      P("Kollagen Trinkampullen","drogerie.de",34.90,30,"Stick",5000,"Stick","Peptide (Rind)",2),
+    ]},
+  omega3:{label:"Omega-3",cat:"Fettsäuren & Coenzyme",doseUnit:"mg",unitLabel:"g EPA+DHA",unitShort:"g EPA+DHA",unitDiv:1000,epaDha:true,doseMin:250,doseMax:2000,doseStep:250,doseDefault:1000,
+    forms:["rTG","Triglycerid","Phospholipid","Ethylester"],
+    formTier:{rTG:"A",Triglycerid:"A",Phospholipid:"A",Ethylester:"B"},
+    sub:"Gerankt nach EPA+DHA, nicht nach Fischölmenge. Trägerform entscheidet über Bioverfügbarkeit: rTG, Triglycerid und Phospholipid (Krill) sind hochwertig, Ethylester günstiger. TOTOX zeigt die Frische.",
+    products:[
+      P("Omega-3 rTG hochkonzentriert","esn.com",29.90,120,"Kaps.",800,"Kapsel","rTG",0,["gelatin_free"],{epa:500,dha:250,totox:6}),
+      P("Omega-3 Triglyceride","ironbrothers-shop.com",34.57,240,"Kaps.",750,"Kapsel","Triglycerid",0,null,{epa:500,dha:250,totox:9}),
+      P("Krillöl Phospholipid","norsan.de",44.90,120,"Kaps.",250,"Kapsel","Phospholipid",0,null,{epa:150,dha:90,totox:5}),
+      P("Algenöl Omega-3 vegan","norsan.de",39.90,120,"Kaps.",500,"Kapsel","Triglycerid",1,["vegan","vegetarian","gelatin_free"],{epa:300,dha:200,totox:8}),
+      P("Fischöl 1000 Ethylester","drogerie.de",12.95,120,"Kaps.",300,"Kapsel","Ethylester",0,null,{epa:180,dha:120,totox:19}),
+    ]},
+  coq10:{label:"Coenzym Q10",cat:"Fettsäuren & Coenzyme",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:50,doseMax:300,doseStep:50,doseDefault:100,
+    forms:["Ubiquinol","Ubiquinon"],
+    formTier:{Ubiquinol:"A",Ubiquinon:"B"},
+    sub:"Ubiquinol ist die reduzierte, besser verfügbare (aktive) Form; Ubiquinon ist günstiger und stabiler. Kennzahl je Gramm Coenzym Q10.",
+    products:[
+      P("Ubiquinol Kapseln","esn.com",29.90,60,"Kaps.",100,"Kapsel","Ubiquinol",0),
+      P("Ubiquinol 200 hochdosiert","natugena.de",39.90,60,"Kaps.",200,"Kapsel","Ubiquinol",0),
+      P("Ubiquinon Kapseln","natural-elements",16.90,120,"Kaps.",100,"Kapsel","Ubiquinon",1,["vegan","vegetarian","gelatin_free"]),
+      P("Ubiquinon 200","pure-nutrition.de",24.90,90,"Kaps.",200,"Kapsel","Ubiquinon",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+
+  taurin:{label:"Taurin",cat:"Aminosäuren",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:500,doseMax:3000,doseStep:250,doseDefault:1000,
+    forms:["Taurin"],formTier:{Taurin:"B"},
+    sub:"Taurin ist ein reiner Aminosäure-Reinstoff ohne Salzformen — hier zählen nur Preis pro Gramm und Zusätze.",
+    products:[
+      P("Taurin Pulver","pure-nutrition.de",19.90,250,"g",1000,"Pulver","Taurin",0,["vegan","vegetarian","gelatin_free"]),
+      P("Taurin Kapseln","natural-elements",16.90,120,"Kaps.",750,"Kapsel","Taurin",1,["vegan","vegetarian","gelatin_free"]),
+      P("Taurin 1000","dm.de",12.90,90,"Kaps.",1000,"Kapsel","Taurin",1,["vegetarian"]),
+    ]},
+  glycin:{label:"Glycin",cat:"Aminosäuren",doseUnit:"g",unitLabel:"kg",unitShort:"kg",unitDiv:1000,doseMin:1,doseMax:6,doseStep:1,doseDefault:3,
+    forms:["Glycin"],formTier:{Glycin:"B"},
+    sub:"Glycin ist ein reiner, leicht süßlicher Aminosäure-Reinstoff — Unterschiede liegen in Preis pro Gramm und Zusätzen.",
+    products:[
+      P("Glycin Pulver","pure-nutrition.de",16.90,500,"g",1.0,"Pulver","Glycin",0,["vegan","vegetarian","gelatin_free"]),
+      P("Glycin Pulver Neutral","esn.com",14.90,500,"g",1.0,"Pulver","Glycin",0,["vegan","vegetarian","gelatin_free"]),
+      P("Glycin Kapseln","natural-elements",19.90,180,"Kaps.",0.75,"Kapsel","Glycin",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  arginin:{label:"L-Arginin",cat:"Aminosäuren",doseUnit:"g",unitLabel:"kg",unitShort:"kg",unitDiv:1000,doseMin:3,doseMax:8,doseStep:1,doseDefault:5,
+    forms:["L-Arginin Base","L-Arginin HCl","AAKG"],formTier:{"L-Arginin Base":"A","L-Arginin HCl":"B","AAKG":"C"},
+    sub:"Rechnet auf reines Arginin um: Base ~100 %, HCl ~82 % (löslicher und stabiler), AAKG enthält Alpha-Ketoglutarat und deutlich weniger Arginin je Gramm bei höherem Preis — ohne belegten Mehrwert.",
+    products:[
+      P("L-Arginin Base Pulver","pure-nutrition.de",22.90,500,"g",1.0,"Pulver","L-Arginin Base",0,["vegan","vegetarian","gelatin_free"]),
+      P("L-Arginin HCl Pulver","esn.com",19.90,500,"g",0.82,"Pulver","L-Arginin HCl",0,["vegan","vegetarian","gelatin_free"]),
+      P("AAKG Pulver","natural-elements",24.90,500,"g",0.60,"Pulver","AAKG",0,["vegan","vegetarian","gelatin_free"]),
+      P("L-Arginin Base Kapseln","natugena.de",26.90,180,"Kaps.",0.70,"Kapsel","L-Arginin Base",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  eaa:{label:"EAAs",cat:"Aminosäuren",doseUnit:"g",unitLabel:"kg EAA",unitShort:"kg EAA",unitDiv:1000,doseMin:5,doseMax:15,doseStep:1,doseDefault:10,
+    forms:["Ausgewogenes Profil","Leucin-betont"],formTier:{"Ausgewogenes Profil":"B","Leucin-betont":"B"},
+    sub:"EAAs sind eine Mischung aus neun essenziellen Aminosäuren; das Tool rechnet auf Gramm Gesamt-EAA. Achtung: Das Aminosäure-Verhältnis (v. a. Leucin) bestimmt die Wirkung mit — ein reiner €/g-Vergleich ist nur eine grobe Preisorientierung, kein Qualitätsurteil.",
+    products:[
+      P("EAA Pulver ausgewogen","esn.com",29.90,500,"g",0.90,"Pulver","Ausgewogenes Profil",0,["vegan","vegetarian","gelatin_free"]),
+      P("EAA Pulver Leucin-Fokus","esn.com",27.90,500,"g",0.90,"Pulver","Leucin-betont",0,["vegan","vegetarian","gelatin_free"]),
+      P("EAA Kapseln","natural-elements",34.90,240,"Kaps.",0.80,"Kapsel","Ausgewogenes Profil",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  spermidin:{label:"Spermidin",cat:"Healthy Aging",doseUnit:"mg",unitLabel:"mg Spermidin",unitShort:"mg Sperm.",unitDiv:1,doseMin:1,doseMax:6,doseStep:1,doseDefault:1,
+    forms:["Weizenkeim-Extrakt","Synthetisch"],formTier:{"Weizenkeim-Extrakt":"B","Synthetisch":"B"},
+    sub:"Spermidin stammt meist aus Weizenkeim-Extrakt. Wichtig: auf den ausgewiesenen Spermidin-Gehalt (mg) normalisiert, nicht auf die Extraktmenge — nur so vergleicht man Wirkstoff statt Pulver. Ohne deklarierten Gehalt ist ein Preisvergleich nicht sinnvoll.",
+    products:[
+      P("Spermidin Weizenkeim","natugena.de",34.90,60,"Kaps.",1.2,"Kapsel","Weizenkeim-Extrakt",1),
+      P("Spermidin hochdosiert","pure-nutrition.de",44.90,60,"Kaps.",3.0,"Kapsel","Weizenkeim-Extrakt",1),
+      P("Spermidin synthetisch","natural-elements",39.90,90,"Kaps.",1.0,"Kapsel","Synthetisch",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  hyaluron:{label:"Hyaluronsäure",cat:"Healthy Aging",doseUnit:"mg",unitLabel:"g",unitShort:"g",unitDiv:1000,doseMin:100,doseMax:300,doseStep:20,doseDefault:200,
+    forms:["Hochmolekular","Niedermolekular"],formTier:{"Hochmolekular":"B","Niedermolekular":"B"},
+    sub:"Hyaluronsäure unterscheidet sich im Molekulargewicht (hoch- vs. niedermolekular). Welche Form oral besser wirkt, ist wissenschaftlich nicht abschließend geklärt — die Formen bleiben daher bewusst ungewertet. Verglichen wird über mg Hyaluronsäure.",
+    products:[
+      P("Hyaluron niedermolekular","cosphera.de",24.90,90,"Kaps.",200,"Kapsel","Niedermolekular",1,["vegan","vegetarian","gelatin_free"]),
+      P("Hyaluron hochmolekular","natugena.de",27.90,90,"Kaps.",150,"Kapsel","Hochmolekular",1,["vegan","vegetarian","gelatin_free"]),
+      P("Hyaluron Pulver","pure-nutrition.de",34.90,50,"g",1000,"Pulver","Niedermolekular",0,["vegan","vegetarian","gelatin_free"]),
+    ]},
+  probiotika:{label:"Probiotika",cat:"Darm & Schlaf",doseUnit:"Mrd. KBE",unitLabel:"100 Mrd. KBE",unitShort:"100 Mrd KBE",unitDiv:100,doseMin:5,doseMax:50,doseStep:5,doseDefault:10,
+    forms:["Mehrstamm","Einzelstamm"],formTier:{"Mehrstamm":"B","Einzelstamm":"B"},
+    sub:"Probiotika werden auf KBE (koloniebildende Einheiten) normalisiert — das ist eine PREIS-Kennzahl, kein Qualitätsmaß. Mehr KBE heißt nicht mehr Wirkung: entscheidend sind der konkrete Bakterienstamm, die Überlebensrate im Magen und ob die KBE bis zum Haltbarkeitsdatum (nicht nur zur Herstellung) garantiert sind. Gleiche KBE-Zahl bei verschiedenen Stämmen bedeutet NICHT austauschbare Produkte.",
+    products:[
+      P("Probiotikum Mehrstamm 20 Mrd","natural-elements",24.90,60,"Kaps.",20,"Kapsel","Mehrstamm",1,["vegan","vegetarian","gelatin_free"]),
+      P("Probiotikum Mehrstamm 50 Mrd","pure-nutrition.de",34.90,30,"Kaps.",50,"Kapsel","Mehrstamm",1,["vegan","vegetarian","gelatin_free"]),
+      P("Probiotikum 100 Mrd hochdosiert","natugena.de",39.90,30,"Kaps.",100,"Kapsel","Mehrstamm",1,["vegan","vegetarian","gelatin_free"]),
+      P("Probiotikum Einzelstamm 10 Mrd","dm.de",14.90,60,"Kaps.",10,"Kapsel","Einzelstamm",2,["vegetarian"]),
+    ]},
+  melatonin:{label:"Melatonin",cat:"Darm & Schlaf",doseUnit:"mg",unitLabel:"mg",unitShort:"mg",unitDiv:1,doseMin:0.5,doseMax:5,doseStep:0.5,doseDefault:1,
+    forms:["Unretardiert","Retardiert","Spray"],formTier:{"Unretardiert":"B","Retardiert":"B","Spray":"B"},
+    sub:"Melatonin wird in mg verglichen. In der EU sind bis 1 mg als Nahrungsergänzung (Einschlaf-Aussage) zugelassen, höhere Dosen gelten als Arzneimittel. Die Form ist kein Qualitäts-, sondern ein Zweckunterschied: unretardiert unterstützt das Einschlafen, retardiert das Durchschlafen. Üblich ~30–60 min vor dem Schlafengehen.",
+    products:[
+      P("Melatonin 1 mg Tabletten","dm.de",6.90,120,"Tab.",1,"Tablette","Unretardiert",1,["vegetarian"]),
+      P("Melatonin Spray 1 mg","natural-elements",12.90,150,"Sprüh.",1,"Tropfen","Spray",0,["vegan","vegetarian","gelatin_free"]),
+      P("Melatonin retardiert 1,9 mg","natugena.de",14.90,60,"Kaps.",1.9,"Kapsel","Retardiert",1,["vegan","vegetarian","gelatin_free"]),
+      P("Melatonin 0,5 mg","pure-nutrition.de",9.90,90,"Kaps.",0.5,"Kapsel","Unretardiert",1,["vegan","vegetarian","gelatin_free"]),
+    ]},
+};
+const FORMATS=["Kapsel","Tablette","Stick","Pulver","Öl","Tropfen","Gummibärchen"];
+const ADD_FILTERS=[{k:3,l:"alle"},{k:2,l:"≤ Zusätze"},{k:1,l:"≤ Hilfsstoffe"},{k:0,l:"nur rein"}];
+const DIET_FILTERS=[{k:"",l:"alle"},{k:"vegetarian",l:"vegetarisch"},{k:"vegan",l:"vegan"}];
+const ADD_LABEL=["ohne Zusätze","Hilfsstoffe","Zusätze","stark verarbeitet"];
+const TIER_LABEL={A:"aktiv / Chelat",B:"Standard",C:"günstig / schwächer"};
+const DIET_BADGE={vegan:"vegan",vegetarian:"vegetarisch",gelatin_free:"gelatinefrei"};
+
+const GLOSS={
+  magnesium:{take:"Abends gut geeignet; höhere Dosen auf zwei Portionen am Tag aufteilen.",forms:{
+    Bisglycinat:"Chelat an Glycin — hohe Bioverfügbarkeit, magenschonend, kaum abführend. Gute Allround-Wahl.",
+    Malat:"An Apfelsäure gebunden, gut verfügbar; wird gern tagsüber genommen (Energiestoffwechsel).",
+    Citrat:"Organisches Salz, ordentliche Aufnahme, in höherer Dosis leicht abführend. Brauchbar und günstig.",
+    Taurat:"An Taurin gebunden, gut verfügbar; beliebt mit Blick auf Herz und Nervensystem.",
+    Oxid:"Sehr hoher Elementaranteil, aber schlecht löslich und gering bioverfügbar — eher für die abführende Wirkung als zur Aufsättigung. Meist vermeidbar."}},
+  calcium:{take:"Zu einer Mahlzeit; nicht zeitgleich mit Eisen oder Zink (konkurrieren um die Aufnahme).",forms:{
+    Hydroxyapatit:"Körpernahe Form, gute Verträglichkeit.",
+    Citrat:"Unabhängig von der Magensäure aufnehmbar — auch bei niedriger Magensäure geeignet.",
+    Gluconat:"Niedriger Elementaranteil, viel Füllmasse pro Dosis.",
+    Carbonat:"Hoher Elementaranteil, braucht aber Magensäure (zur Mahlzeit einnehmen); sehr günstig."}},
+  kalium:{take:"Mit Wasser zur Mahlzeit; frei verkäufliche Dosen sind in Deutschland begrenzt.",forms:{
+    Citrat:"Gut verträglich, wirkt basisch; übliche Supplementform.",
+    Chlorid:"Hoher Kaliumanteil, eher salzig im Geschmack.",
+    Gluconat:"Niedriger Elementaranteil — es braucht viele Kapseln für relevante Mengen."}},
+  zink:{take:"Nüchtern besser aufnehmbar, bei empfindlichem Magen mit etwas Essen; nicht zeitgleich mit viel Calcium oder Eisen.",forms:{
+    Bisglycinat:"Chelat — gut verfügbar und magenschonend.",
+    Picolinat:"Gut aufnehmbare, beliebte Chelatform.",
+    Citrat:"Ordentliche Aufnahme, neutraler Geschmack.",
+    Gluconat:"Günstig, moderat verfügbar.",
+    Oxid:"Schlecht löslich und gering bioverfügbar — eher meiden."}},
+  eisen:{take:"Nüchtern und zusammen mit Vitamin C verbessert die Aufnahme; Kaffee, Tee und Calcium hemmen sie.",forms:{
+    Bisglycinat:"Chelat — magenschonend bei guter Aufnahme, oft besser verträglich.",
+    Fumarat:"Hoher Elementaranteil, gängige Standardform.",
+    Gluconat:"Niedrigerer Elementaranteil, dafür oft besser verträglich als Sulfat.",
+    Sulfat:"Wirksame Standard-Erstlinie, aber häufig Magen-Darm-Nebenwirkungen."}},
+  vitd:{take:"Mit einer fetthaltigen Mahlzeit einnehmen — Vitamin D ist fettlöslich.",forms:{
+    "D3 (Cholecalciferol)":"Hebt den Vitamin-D-Spiegel wirksamer und länger — die bevorzugte Form.",
+    "D2 (Ergocalciferol)":"Pflanzlich, aber schwächer und kürzer wirksam als D3."}},
+  vitc:{take:"Über den Tag verteilen; sehr hohe Einzeldosen werden schlechter genutzt.",forms:{
+    Liposomal:"Verkapselt — bessere Aufnahme höherer Dosen, dafür teurer.",
+    "Calciumascorbat (gepuffert)":"Magenfreundlich, weniger sauer.",
+    "Ascorbinsäure":"Standard, günstig; in hohen Dosen leicht magenreizend."}},
+  b12:{take:"Sublinguale oder Lutschformen können die Aufnahme unterstützen; morgens einnehmen.",forms:{
+    Methylcobalamin:"Aktive Coenzymform, direkt verwertbar.",
+    Adenosylcobalamin:"Aktive mitochondriale Coenzymform, oft mit Methylcobalamin kombiniert.",
+    Hydroxocobalamin:"Gut speicherbar, wird im Körper in die aktiven Formen umgewandelt.",
+    Cyanocobalamin:"Synthetisch, sehr stabil und günstig — muss aber erst umgewandelt werden."}},
+  folat:{take:"Unabhängig von der Mahlzeit.",forms:{
+    "5-MTHF (aktiv)":"Direkt verwertbare Form, unabhängig von MTHFR-Enzymvarianten.",
+    "Folsäure (synthetisch)":"Günstig und sehr stabil, muss im Körper umgewandelt werden."}},
+  selen:{take:"Zu einer Mahlzeit; die Obergrenze für die Dauereinnahme ist niedrig — auf die Gesamtzufuhr achten.",forms:{
+    Selenomethionin:"Organisch, an Methionin gebunden; gut aufgenommen und im Körper gespeichert. Verbreitete Wahl.",
+    Selenhefe:"Selen in Hefe eingebaut, überwiegend als Selenomethionin. Gut verfügbar; die Formverteilung schwankt je nach Herstellung etwas.",
+    Natriumselenit:"Anorganisch, günstig; unabhängiger von der Methionin-Zufuhr, aber tendenziell geringer und variabler aufgenommen."}},
+  jod:{take:"Unabhängig von der Mahlzeit. Bei Schilddrüsenerkrankungen vorab ärztlich abklären.",forms:{
+    Kaliumiodid:"Referenzform, wie in jodiertem Speisesalz und Arzneimitteln; praktisch vollständig verfügbar.",
+    Kaliumiodat:"Stabiler gegen Feuchtigkeit, ebenfalls sehr gut verfügbar; wird im Darm zu Iodid reduziert."}},
+  cholin:{take:"Zu einer Mahlzeit. Cholinbitartrat kann in höheren Dosen einen fischigen Körpergeruch verursachen — dann aufteilen oder Form wechseln.",forms:{
+    "Alpha-GPC":"Hoher Cholin-Anteil je Verbindung, gut aufgenommen; liefert zusätzlich Glycerophosphat. Meist die teuerste Form pro mg Cholin.",
+    Citicolin:"Niedriger Cholin-Anteil je Verbindung (liefert dafür Cytidin); pro mg reinem Cholin entsprechend teuer.",
+    Bitartrat:"Günstige Standardform mit hohem Cholin-Anteil; solide Grundversorgung, weniger gezielt als Alpha-GPC/Citicolin."}},
+  theanin:{take:"Bei Bedarf; wird häufig mit Koffein kombiniert.",forms:{
+    Suntheanine:"Patentiert, enantiomerenrein (reine L-Form).",
+    "L-Theanin":"Reine Aminosäure; Wirkung hängt an Reinheit und Dosis."}},
+  citrullin:{take:"Etwa eine Stunde vor dem Training.",forms:{
+    "L-Citrullin":"Reiner Wirkstoff mit der höchsten Citrullin-Dichte.",
+    "Citrullin-Malat":"An Apfelsäure gebunden (oft 2:1) — nur ~67 % Citrullin, mehr Pulver pro Dosis."}},
+  nac:{take:"Nüchtern oder zur Mahlzeit; ausreichend trinken.",forms:{
+    NAC:"N-Acetyl-Cystein als Reinstoff — Unterschiede liegen vor allem in Reinheit und Zusätzen."}},
+  protein:{take:"Über den Tag zur Deckung des Bedarfs; das genaue Timing ist zweitrangig.",forms:{
+    Isolat:"Hoher Proteinanteil, wenig Laktose und Fett, schnell verfügbar.",
+    Hydrolysat:"Vorverdaut, sehr schnell aufnehmbar, dafür teurer.",
+    Konzentrat:"Günstiger, mit etwas mehr Laktose und Fett.",
+    Casein:"Langsam verdaulich und sättigend (z. B. abends).",
+    Mehrkomponenten:"Mischung aus schnellem und langsamem Protein.",
+    Pflanzlich:"Für vegane Ernährung; Aminosäureprofil je nach Quelle sinnvoll kombinieren."}},
+  creatin:{take:"Täglich einnehmen, Timing egal — die konstante Zufuhr zählt.",forms:{
+    Monohydrat:"Bestuntersuchte Form und Goldstandard, ~100 % Creatin.",
+    Creapure:"Markenzertifiziertes Monohydrat (Reinheitsstandard).",
+    HCl:"Besser löslich, aber ohne belegten Wirkvorteil und teurer.",
+    "Kre-Alkalyn":"Gepuffert, ohne belegten Mehrwert gegenüber Monohydrat."}},
+  kollagen:{take:"Täglich; Timing unkritisch.",forms:{
+    Marin:"Aus Fisch, kleinere Peptide, gute Verfügbarkeit.",
+    "Peptide (Rind)":"Hydrolysierte Peptide (Typ I/III) — Standard."}},
+  omega3:{take:"Zu einer fetthaltigen Mahlzeit; kühl und dunkel lagern (Oxidation).",forms:{
+    rTG:"Re-verestertes Triglycerid — hochkonzentriert und gut verfügbar, hochwertig.",
+    Triglycerid:"Natürliche Bindungsform mit guter Aufnahme.",
+    Phospholipid:"An Phospholipide gebunden (Krill), gut verfügbar, meist niedriger dosiert.",
+    Ethylester:"Günstiger, etwas geringere Aufnahme als Triglycerid oder rTG."}},
+  coq10:{take:"Mit Fett zur Mahlzeit einnehmen — fettlöslich.",forms:{
+    Ubiquinol:"Reduzierte, aktive Form mit besserer Aufnahme (vor allem mit zunehmendem Alter).",
+    Ubiquinon:"Oxidierte Form, stabil und günstig, wird im Körper umgewandelt."}},
+
+  taurin:{take:"Bei Bedarf, oft mit Magnesium oder vor dem Sport.",forms:{
+    Taurin:"Reine Aminosäure ohne Salzform — Unterschiede liegen nur in Reinheit und Zusätzen."}},
+  glycin:{take:"Abends; wird zur Unterstützung der Schlafqualität genommen.",forms:{
+    Glycin:"Reiner, leicht süßlicher Aminosäure-Reinstoff."}},
+  arginin:{take:"Etwa 30–60 min vor dem Training, nüchtern besser aufnehmbar. Hinweis: L-Citrullin hebt den Arginin-Spiegel oft zuverlässiger als Arginin selbst.",forms:{
+    "L-Arginin Base":"~100 % Arginin, aber hygroskopisch (klumpt leicht).",
+    "L-Arginin HCl":"~82 % Arginin, dafür besser löslich und stabiler in Flüssigkeit.",
+    AAKG:"An Alpha-Ketoglutarat gebunden — deutlich weniger Arginin je Gramm und teurer, ohne belegten Mehrwert."}},
+  eaa:{take:"Um das Training herum; bei ausreichender Protein-/Leucinzufuhr meist verzichtbar.",forms:{
+    "Ausgewogenes Profil":"Alle neun EAAs in ausgewogenem Verhältnis.",
+    "Leucin-betont":"Höherer Leucin-Anteil (Muskelprotein-Synthese) — ähnelt einem BCAA-Fokus."}},
+  spermidin:{take:"Täglich; Timing unkritisch.",forms:{
+    "Weizenkeim-Extrakt":"Natürliche Quelle — auf den ausgewiesenen Spermidin-Gehalt achten, nicht auf die Extraktmenge.",
+    Synthetisch:"Definierter Spermidin-Gehalt, unabhängig von der Extraktqualität."}},
+  hyaluron:{take:"Ein- bis zweimal täglich mit Flüssigkeit; unabhängig von der Mahlzeit.",forms:{
+    Hochmolekular:"Lange Ketten (>1.500 kDa); bildet eher einen Film, die orale Aufnahme ist umstritten.",
+    Niedermolekular:"Kurze Ketten (<50 kDa); wird als besser aufnehmbar beworben — für die orale Einnahme aber nicht abschließend belegt."}},
+  probiotika:{take:"Meist morgens nüchtern oder nach Herstellerangabe; nach Antibiotika mit zeitlichem Abstand.",forms:{
+    Mehrstamm:"Mehrere Bakterienstämme — laut Meta-Analysen nicht grundsätzlich wirksamer als gut gewählte Einzelstämme.",
+    Einzelstamm:"Ein definierter Stamm (z. B. L. rhamnosus GG) — bei belegter Stamm-Indikation gezielter."}},
+  melatonin:{take:"~30–60 min vor dem Schlafengehen; helles Licht danach meiden.",forms:{
+    Unretardiert:"Schnelle Freisetzung — unterstützt das Einschlafen.",
+    Retardiert:"Verzögerte Freisetzung — zielt auf das Durchschlafen.",
+    Spray:"Schnelle Aufnahme über die Mundschleimhaut, einfache Dosierung."}},
+};
+
+let S={cat:"min",ing:"magnesium",sort:"perUnit",dose:400,fmts:new Set(FORMATS),formSel:new Set(),addMax:3,diet:"",view:"cards",theme:"light",powderThreshold:20,pinned:[]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf=(v,d=2)=>new Intl.NumberFormat("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const eur=(v,d=2)=>nf(v,d)+" €";
+function metrics(p,c,dose){const total=p.count*p.perItem;return{perUnit:p.price/(total/c.unitDiv),perDay:dose*(p.price/total),perMonth:dose*(p.price/total)*30,price:p.price,days:total/dose,unitsPerDay:dose/p.perItem}}
+function tierOf(p,c){return (c.formTier&&c.formTier[p.forms[0]])||"B"}
+/* Sortier-Konfiguration — ein Eintrag pro <option value> in #sort. perDay/perMonth bewusst nicht als eigene Sortierschlüssel:
+   ordnungsidentisch zu perUnit (gleicher Skalierungsfaktor dose/unitDiv für alle Produkte EINES Wirkstoffs) — empirisch
+   geprüft, 0 Abweichungen über alle 25 Wirkstoffe × 3 Dosis-Werte (doseMin/Default/Max). */
+const SORTS={
+  perUnit:    {key:"perUnit",dir:1, label:"Bester Grundpreis"},
+  price:      {key:"price",  dir:1, label:"Günstigste Packung"},
+  price_desc: {key:"price",  dir:-1,label:"Teuerste Packung"},
+  days_desc:  {key:"days",   dir:-1,label:"Längste Reichweite"},
+  days_asc:   {key:"days",   dir:1, label:"Kürzeste Reichweite"},
+};
+function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function lerpColor(a,b,t){const p=(x,y)=>Math.round(x+(y-x)*t);return`rgb(${p(a[0],b[0])},${p(a[1],b[1])},${p(a[2],b[2])})`}
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||v;
+function specColor(t){const lo=hexToRgb(cssv('--price-lo').startsWith('#')?cssv('--price-lo'):'#0B7C56');const hi=hexToRgb(cssv('--price-hi').startsWith('#')?cssv('--price-hi'):'#D0432E');return lerpColor(lo,hi,t)}
+/* Stufengraph: Farbe zeigt die Qualitätsstufe (Tier), Anzahl gefüllter Stufen zeigt die Preisposition (t=0 günstigst -> alle 5, t=1 teuerst -> 1).
+   Bewusst getrennt von specColor()/--rankcol (die weiterhin die kontinuierliche Preisfarbe für Rang-Akzent und Drawer nutzen) —
+   sonst würde z. B. ein günstiges Tier-C-Produkt wie der eindeutige Gewinner aussehen, obwohl die Form schwächer ist. */
+function stepGaugeHTML(t,tier,compact){
+  const N=5;
+  const filled=Math.max(1,Math.round((1-t)*N));
+  const tierVar="var(--tier"+tier+"-ink)";
+  const base=compact?6:10, inc=compact?3:4;
+  let html='<div class="stepgauge'+(compact?' compact':'')+'">';
+  for(let i=0;i<N;i++){
+    const h=base+i*inc;
+    html+='<div class="step" style="height:'+h+'px'+(i<filled?';background:'+tierVar:'')+'"></div>';
+  }
+  return html+'</div>';
+}
+
+function filteredProducts(opts){
+  opts=opts||{};
+  const c=DB[S.ing];
+  return c.products.filter(p=>opts.ignoreFormat||S.fmts.has(p.format))
+    .filter(p=>opts.ignoreForm||S.formSel.size===0||S.formSel.has(p.forms[0]))
+    .filter(p=>opts.ignoreAdd||p.add==null||p.add<=S.addMax)
+    .filter(p=>{if(opts.ignoreDiet)return true;if(!S.diet)return true;const t=p.diet||[];if(!t.length)return true;if(t.includes(S.diet))return true;if(S.diet==="vegetarian"&&t.includes("vegan"))return true;return false});
+}
+/* Diagnose für den leeren Zustand: welche AKTIVEN Filter würden, einzeln zurückgesetzt, wieder Ergebnisse zeigen?
+   Nur Dimensionen, die a) gerade tatsächlich einschränken und b) bei Reset >0 Treffer bringen. */
+function diagnoseEmptyFilters(){
+  const dims=[];
+  if(S.fmts.size<FORMATS.length){const n=filteredProducts({ignoreFormat:true}).length;if(n>0)dims.push({key:"format",label:"Darreichung",n});}
+  if(S.formSel.size>0){const n=filteredProducts({ignoreForm:true}).length;if(n>0)dims.push({key:"form",label:"Chemische Form",n});}
+  if(S.addMax<3){const n=filteredProducts({ignoreAdd:true}).length;if(n>0)dims.push({key:"add",label:"Zusatzstoffe",n});}
+  if(S.diet){const n=filteredProducts({ignoreDiet:true}).length;if(n>0)dims.push({key:"diet",label:"Ernährungsform",n});}
+  dims.sort((a,b)=>b.n-a.n);
+  return dims;
+}
+function resetFilterDim(key){
+  if(key==="format")S.fmts=new Set(FORMATS);
+  if(key==="form")S.formSel.clear();
+  if(key==="add")S.addMax=3;
+  if(key==="diet")S.diet="";
+  renderFilterChips();renderMain();
+}
+function currentList(){
+  const c=DB[S.ing];
+  let items=filteredProducts().map(p=>({p,m:metrics(p,c,S.dose)}));
+  const so=SORTS[S.sort]||SORTS.perUnit;
+  items.sort((a,b)=>(a.m[so.key]-b.m[so.key])*so.dir);
+  return items;
+}
+/* Formen-Zusammenfassung für die Content-Bereich-Zeile (Option C): bester Grundpreis je Form, unabhängig
+   von der aktuellen Formen-Auswahl selbst (ignoreForm), aber unter denselben Darreichungs-/Zusatzstoff-/
+   Ernährungsform-Filtern wie die Produktliste. dose-unabhängig, da perUnit nicht von S.dose abhängt. */
+function formSummary(){
+  const c=DB[S.ing];
+  if(!c.forms||c.forms.length<2)return null;
+  const pool=filteredProducts({ignoreForm:true});
+  const rows=c.forms.map(f=>{
+    const inForm=pool.filter(p=>p.forms[0]===f);
+    const best=inForm.length?Math.min(...inForm.map(p=>p.price/((p.count*p.perItem)/c.unitDiv))):null;
+    return {f,tier:(c.formTier&&c.formTier[f])||"B",best,elem:(ELEM[S.ing]||{})[f]};
+  });
+  const avail=rows.filter(r=>r.best!=null).map(r=>r.best);
+  return {rows,bestOverall:avail.length?Math.min(...avail):null};
+}
+
+/* ——— Vergleichs-Tray / Stack: session-only, kein localStorage ——— */
+function productKey(p){return p.vendor+"·"+p.name}
+function isPinned(p){return S.pinned.some(e=>e.ing===S.ing&&e.key===productKey(p))}
+function togglePin(p,iconEl){
+  const key=productKey(p);
+  const idx=S.pinned.findIndex(e=>e.ing===S.ing&&e.key===key);
+  const wasIn=idx>=0;
+  if(wasIn)S.pinned.splice(idx,1);
+  else S.pinned.push({ing:S.ing,key,dose:S.dose});
+  if(iconEl){iconEl.setAttribute("aria-pressed",String(!wasIn));iconEl.classList.toggle("pinned",!wasIn)}
+  renderTray();
+}
+function unpin(ing,key){
+  const idx=S.pinned.findIndex(e=>e.ing===ing&&e.key===key);
+  if(idx>=0)S.pinned.splice(idx,1);
+  renderTray();
+  if(ing===S.ing)renderMain();
+}
+function pinnedEntries(){
+  return S.pinned.map(e=>{
+    const c=DB[e.ing];if(!c)return null;
+    const p=c.products.find(pp=>productKey(pp)===e.key);if(!p)return null;
+    return {entry:e,p,c,m:metrics(p,c,e.dose)};
+  }).filter(Boolean);
+}
+
+/* ——— Carousels ——— */
+function renderCatbar(){
+  const tr=$("#catTrack");tr.innerHTML="";
+  CATS.forEach(cat=>{
+    const b=document.createElement("button");b.className="cattab";b.setAttribute("aria-current",cat.key===S.cat);
+    b.innerHTML=`${cat.label}<span class="cn">${cat.ings.length}</span>`;
+    b.onclick=()=>{if(S.cat===cat.key)return;S.cat=cat.key;S.ing=cat.ings[0];S.dose=DB[S.ing].doseDefault;S.formSel.clear();
+      renderCatbar();renderIngbar(true);syncDose();renderMain();scrollActive("#catTrack",".cattab[aria-current='true']")};
+    tr.appendChild(b);
+  });
+  updateCarouselArrows("catTrack");
+}
+function renderIngbar(animate){
+  const cat=CATS.find(c=>c.key===S.cat);const tr=$("#ingTrack");
+  tr.classList.toggle("swap",!!animate);tr.innerHTML="";
+  cat.ings.forEach((ing,i)=>{
+    const b=document.createElement("button");b.className="ingtab";b.setAttribute("aria-current",ing===S.ing);
+    b.style.animationDelay=(i*35)+"ms";b.textContent=DB[ing].label;
+    b.onclick=()=>{if(S.ing===ing)return;S.ing=ing;S.dose=DB[ing].doseDefault;S.formSel.clear();renderIngbar(false);syncDose();renderMain();scrollActive("#ingTrack",".ingtab[aria-current='true']")};
+    tr.appendChild(b);
+  });
+  if(animate)setTimeout(()=>tr.classList.remove("swap"),400);
+  if(animate)tr.scrollLeft=0;
+  updateCarouselArrows("ingTrack");
+}
+function scrollActive(trackSel,itemSel){
+  const el=document.querySelector(trackSel+" "+itemSel);if(el)el.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+function updateCarouselArrows(trackId){
+  const track=$("#"+trackId);const car=track.closest?track.closest(".carousel"):null;
+  if(!car)return;
+  const overflow=track.scrollWidth>track.clientWidth+2;
+  car.classList.toggle("has-overflow-l",overflow&&track.scrollLeft>4);
+  car.classList.toggle("has-overflow-r",overflow&&track.scrollLeft<track.scrollWidth-track.clientWidth-4);
+}
+function setupCarouselArrows(trackId){
+  const track=$("#"+trackId);
+  track.addEventListener("scroll",()=>updateCarouselArrows(trackId));
+  $$(".cscroll[data-t='"+trackId+"']").forEach(b=>{
+    b.onclick=()=>track.scrollBy({left:b.classList.contains("cscroll-l")?-220:220,behavior:"smooth"});
+  });
+  updateCarouselArrows(trackId);
+}
+
+/* ——— Kopf + Stats + Insight ——— */
+function renderDoseBar(){
+  const c=DB[S.ing];const el=$("#doseBar");
+  const activeFilters=[S.fmts.size<FORMATS.length,S.formSel.size>0,S.addMax<3,!!S.diet].filter(Boolean).length;
+  el.innerHTML=`<span class="db-lbl">Vergleichsdosis</span><span class="db-val">${nf(S.dose,0)} ${c.doseUnit}</span>${activeFilters?`<span class="db-filters">+ ${activeFilters} Filter aktiv</span>`:""}<svg class="db-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
+  el.onclick=()=>openFilter(el);
+}
+function renderFormRow(){
+  const c=DB[S.ing];const wrap=$("#formrow");
+  const prevScroll=wrap.querySelector(".strip")?.scrollLeft||0;
+  wrap.innerHTML="";
+  const fs=formSummary();
+  if(!fs){wrap.style.display="none";return}
+  wrap.style.display="";
+  const h=document.createElement("div");h.className="h";
+  h.innerHTML='Formen im Vergleich · antippen zum Filtern<span class="formrow-legend">Farbe=Tier · Stufen=Reinstoff-Anteil</span>';
+  wrap.appendChild(h);
+  const strip=document.createElement("div");strip.className="strip";wrap.appendChild(strip);
+  fs.rows.forEach(r=>{
+    const b=document.createElement("button");
+    const isBest=r.best!=null&&fs.bestOverall!=null&&Math.abs(r.best-fs.bestOverall)<1e-9;
+    b.className="fchip"+(isBest?" best":"");
+    b.setAttribute("aria-pressed",S.formSel.has(r.f));
+    const priceTxt=r.best!=null?nf(r.best)+" €/"+c.unitShort:"—";
+    const elemTxt=r.elem!=null?" · "+nf(r.elem,r.elem<10?1:0)+"%":"";
+    const efBar=r.elem!=null?stepGaugeHTML(1-r.elem/100,r.tier,true):"";
+    b.innerHTML=`<span class="fn"><span class="tierdot t${r.tier}"></span>${r.f}</span><span class="fi"><span class="pr">${priceTxt}</span> · ${r.tier}${elemTxt}</span>${efBar}`;
+    b.onclick=()=>{S.formSel.has(r.f)?S.formSel.delete(r.f):S.formSel.add(r.f);renderMain()};
+    strip.appendChild(b);
+  });
+  strip.scrollLeft=prevScroll;
+}
+function renderHead(items){
+  const c=DB[S.ing];
+  $("#wkCat").textContent=c.cat;$("#wkTitle").textContent=c.label;$("#wkUnit").textContent="€ / "+c.unitShort;$("#wkSub").textContent=c.sub;
+  renderDoseBar();
+  renderFormRow();
+  const ins=$("#insight");ins.classList.remove("pos","neutral");
+  // Vergleich NUR innerhalb derselben Qualitätsstufe — sonst schlägt z. B. billiges Oxid (C) ein Premium-Pulver (A).
+  const liq=items.filter(x=>["Pulver","Öl","Tropfen"].includes(x.p.format)).sort((a,b)=>a.m.perUnit-b.m.perUnit)[0];
+  const tierL=liq?tierOf(liq.p,c):null;
+  const sol=liq?items.filter(x=>!["Pulver","Öl","Tropfen"].includes(x.p.format)&&tierOf(x.p,c)===tierL).sort((a,b)=>a.m.perUnit-b.m.perUnit)[0]:null;
+  if(liq&&sol){
+    ins.style.display="";const form=liq.p.format;const tl=`<span style="opacity:.85">(gleiche Qualität ${tierL})</span>`;
+    if(liq.m.perUnit<sol.m.perUnit){
+      const savePct=(1-liq.m.perUnit/sol.m.perUnit)*100;const saveMonth=sol.m.perMonth-liq.m.perMonth;
+      if(savePct>=S.powderThreshold){
+        ins.classList.add("pos");
+        $("#insightH").textContent=`${form} lohnt sich hier`;
+        $("#insightP").innerHTML=`Das günstigste ${form} spart <b>${nf(savePct,0)} %</b> gegenüber der günstigsten Kapsel derselben Qualitätsstufe <b>${tierL}</b> — bei ${S.dose} ${c.doseUnit}/Tag rund <b>${eur(saveMonth)}/Monat</b> (${eur(saveMonth*12)}/Jahr). Lohnt sich, wenn dich loses ${form} nicht stört.`;
+      }else{
+        ins.classList.add("neutral");
+        $("#insightH").textContent="Kapsel kostet kaum mehr";
+        $("#insightP").innerHTML=`Bei gleicher Qualitätsstufe <b>${tierL}</b> ist das ${form} nur <b>${nf(savePct,0)} %</b> günstiger (≈ ${eur(saveMonth)}/Monat). Unter deiner Schwelle von ${S.powderThreshold} % — für den Komfort lohnt die Kapsel hier meist mehr.`;
+      }
+    }else{
+      const upPct=(1-sol.m.perUnit/liq.m.perUnit)*100;ins.classList.add("pos");
+      $("#insightH").textContent="Feste Form ist hier günstiger";
+      $("#insightP").innerHTML=`Ausnahme: bei gleicher Qualitätsstufe <b>${tierL}</b> unterbietet die Kapsel/Tablette das ${form} um <b>${nf(upPct,0)} %</b> pro ${c.unitShort} — hier gibt es keinen ${form}-Bonus.`;
+    }
+  }else ins.style.display="none";
+}
+function whyChipsHTML(wr){
+  const cav=wr.r.find(z=>z.tier);
+  const good=wr.r.filter(z=>z.g).slice(0,2).map(z=>`<span class="wchip">${z.t}</span>`).join("");
+  const note=cav?`<span class="why-note-lbl">Hinweis:</span><span class="wchip warn">${cav.t}</span>`:"";
+  return good+note;
+}
+function badgesHTML(p,c){
+  const tier=tierOf(p,c);
+  let h=`<span class="b b-form">${p.forms[0]}</span><span class="b b-tier${tier}"><span class="bd"></span>Qualität ${tier}</span>`;
+  if(p.epa!=null)h+=`<span class="b b-epa">EPA ${p.epa}/DHA ${p.dha}</span>`;
+  if(p.add!=null)h+=`<span class="b b-add">${ADD_LABEL[p.add]}</span>`;
+  const d=(p.diet||[]).includes("vegan")?"vegan":(p.diet||[]).includes("vegetarian")?"vegetarisch":(p.diet||[]).includes("gelatin_free")?"gelatinefrei":null;
+  if(d)h+=`<span class="b b-diet">${d}</span>`;
+  if(p.totox!=null&&p.totox>16)h+=`<span class="b b-warn">TOTOX ${p.totox}</span>`;
+  if(p.flag)h+=`<span class="b b-warn">⚠ Deklaration</span>`;
+  return h;
+}
+function renderCards(items,min,max){
+  const c=DB[S.ing];
+  $("#viewport").innerHTML=`<div class="rows">`+items.map((x,i)=>{const{p,m}=x;const t=(m.perUnit-min)/((max-min)||1);const col=specColor(t);const tp=transparency(p);const wr=whyReasons(x,items,c);
+    return `<button class="pcard" data-i="${i}" aria-label="${p.name}, ${nf(m.perUnit)} € pro ${c.unitShort}, Rang ${i+1} von ${items.length}" style="--rankcol:${col};animation-delay:${i*40}ms">
+      <div class="pc-top"><div class="pc-id"><div class="rank ${i===0?'best':''}">${String(i+1).padStart(2,'0')}</div>
+        <div><div class="pc-name">${p.name}</div><div class="pc-vendor">${p.vendor}${i===0?' · <span style="color:var(--price-lo);font-weight:600">bester Grundpreis</span>':''}<span class="tpill tpill-${tp.tone}" title="Transparenz der Angaben">${tp.pct}% belegt</span></div><div class="pc-pack">${eur(p.price)} gesamt · ${nf(p.count,0)} ${p.unit}</div></div></div>
+        <div class="pc-metric"><div class="num">${nf(m.perUnit)}</div><div class="unit">€ / ${c.unitShort}</div></div></div>
+      <div class="spectrum">${stepGaugeHTML(t,tierOf(p,c))}</div>
+      <div class="badges">${badgesHTML(p,c)}</div>
+      ${i===0&&S.sort==="perUnit"?`<div class="whyline"><span class="wk">Vorne wegen</span>${whyChipsHTML(wr)}</div>`:""}
+      <div class="pc-foot"><div class="metriclet"><span class="mk">€ / Tag</span><span class="mv">${nf(m.perDay)}</span></div>
+        <div class="metriclet"><span class="mk">Einheiten/Tag</span><span class="mv">${nf(m.unitsPerDay,1)} ${p.unit}</span></div>
+        <div class="metriclet"><span class="mk">Reicht</span><span class="mv">${Math.round(m.days)} T</span></div>
+        <span class="pinbtn${isPinned(p)?' pinned':''}" role="button" tabindex="0" aria-pressed="${isPinned(p)}" aria-label="Zum Vergleich anpinnen" title="Zum Vergleich anpinnen" data-i="${i}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg></span>
+        <div class="go">Details <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div></div>
+    </button>`}).join("")+`</div>`;
+  $$(".pcard").forEach(el=>el.onclick=()=>openDrawer(items[+el.dataset.i],el));
+  $$(".pcard .pinbtn").forEach(el=>{
+    const p=items[+el.dataset.i].p;
+    const fire=e=>{e.stopPropagation();togglePin(p,el)};
+    el.onclick=fire;
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fire(e)}};
+  });
+}
+function renderTable(items,min,max){
+  const c=DB[S.ing];
+  $("#viewport").innerHTML=`<div class="table-wrap"><div class="table-scroll"><table>
+    <thead><tr><th style="width:34px">#</th><th>Produkt</th><th>Form</th><th>Qual.</th><th class="t-spec">Preisposition</th><th class="r">€ / ${c.unitShort}</th><th class="r">€ / Tag</th><th class="r">Reicht</th><th style="width:34px"></th></tr></thead>
+    <tbody>${items.map((x,i)=>{const{p,m}=x;const t=(m.perUnit-min)/((max-min)||1);
+      return `<tr data-i="${i}" tabindex="0" role="button" aria-label="Details zu ${p.name}"><td class="mono" style="color:var(--ink-4)">${String(i+1).padStart(2,'0')}</td>
+        <td><div class="t-name">${p.name}</div><div class="t-vendor">${p.vendor}</div></td>
+        <td><span class="b b-form">${p.forms[0]}</span></td>
+        <td><span class="minitier" style="background:var(--tier${tierOf(p,c)});${{A:"box-shadow:0 0 0 1.5px var(--tierA-ink)",C:"box-shadow:0 0 0 1.5px var(--tierC-ink)"}[tierOf(p,c)]||""}"></span><span style="font-size:12px;color:var(--ink-2)">${tierOf(p,c)}</span></td>
+        <td class="t-spec">${stepGaugeHTML(t,tierOf(p,c),true)}</td>
+        <td class="r t-metric">${nf(m.perUnit)}</td><td class="r">${nf(m.perDay)}</td><td class="r" style="color:var(--ink-2)">${Math.round(m.days)} T</td>
+        <td><button class="pinbtn${isPinned(p)?' pinned':''}" aria-pressed="${isPinned(p)}" aria-label="Zum Vergleich anpinnen" title="Zum Vergleich anpinnen" data-i="${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg></button></td></tr>`}).join("")}</tbody></table></div></div>`;
+  $$("tbody tr").forEach(el=>{
+    const open=()=>openDrawer(items[+el.dataset.i],el);
+    el.onclick=open;
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+  });
+  $$(".table-wrap .pinbtn").forEach(el=>{
+    const p=items[+el.dataset.i].p;
+    el.onclick=e=>{e.stopPropagation();togglePin(p,el)};
+  });
+}
+function renderMain(){
+  writeHash();
+  const items=currentList();$("#listCnt").textContent=`(${items.length})`;
+  renderHead(items);
+  if(!items.length){
+    $("#specsLegend").innerHTML="";
+    const dims=diagnoseEmptyFilters();
+    const body=dims.length
+      ? `<div class="empty-sugg">${dims.map(d=>`<button class="chip" data-dim="${d.key}">${d.label} lockern <span class="n">zeigt ${d.n}</span></button>`).join("")}</div>`
+      : `<button class="chip" id="emptyResetAll">Alle Filter zurücksetzen</button>`;
+    $("#viewport").innerHTML=`<div class="empty">Kein Produkt erfüllt die aktiven Filter.${body}</div>`;
+    $$("#viewport .empty-sugg .chip").forEach(b=>b.onclick=()=>resetFilterDim(b.getAttribute("data-dim")));
+    const ra=$("#emptyResetAll");if(ra)ra.onclick=()=>{S.fmts=new Set(FORMATS);S.formSel.clear();S.addMax=3;S.diet="";renderFilterChips();renderMain()};
+    return;
+  }
+  const pu=items.map(x=>x.m.perUnit),min=Math.min(...pu),max=Math.max(...pu);
+  const c=DB[S.ing];
+  $("#specsLegend").innerHTML=items.length>1?`${nf(min)}–${nf(max)} €/${c.unitShort} · Farbe=Tier · Stufen=Preisposition (mehr=günstiger)`:"";
+  S.view==="cards"?renderCards(items,min,max):renderTable(items,min,max);
+}
+
+/* ——— Drawer ——— */
+/* ——— Dialog-Infrastruktur: Fokus-Management + inert für alle Drawer/Popover ——— */
+let openDialogCount=0;
+const dialogReturnFocus={};
+function setBackgroundInert(on){
+  ["header.topbar",".navwrap","main.main","#tray"].forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(el){if(on)el.setAttribute("inert","");else el.removeAttribute("inert")}
+  });
+}
+function dialogOpened(id,triggerEl){
+  const el=$("#"+id);
+  const wasOpen=!el.hasAttribute("inert");
+  el.removeAttribute("inert");
+  if(!wasOpen){
+    openDialogCount++;
+    if(openDialogCount===1)setBackgroundInert(true);
+    dialogReturnFocus[id]=triggerEl||(document.activeElement!==document.body?document.activeElement:null);
+    const focusable=el.querySelector('button,a[href],select,input,textarea,[tabindex]:not([tabindex="-1"])');
+    if(focusable)focusable.focus();
+  }
+}
+function dialogClosed(id){
+  const el=$("#"+id);
+  const wasOpen=!el.hasAttribute("inert");
+  el.setAttribute("inert","");
+  if(wasOpen){
+    openDialogCount=Math.max(0,openDialogCount-1);
+    if(openDialogCount===0)setBackgroundInert(false);
+    const ret=dialogReturnFocus[id];
+    if(ret&&document.body.contains(ret))ret.focus();
+  }
+  dialogReturnFocus[id]=null;
+}
+
+function openDrawer(x,triggerEl){
+  const{p,m}=x,c=DB[S.ing];const items=currentList();const pu=items.map(y=>y.m.perUnit),min=Math.min(...pu),max=Math.max(...pu);
+  const rank=items.findIndex(y=>y.p===p)+1;const t=(m.perUnit-min)/((max-min)||1);const col=specColor(t);const total=p.count*p.perItem;const tier=tierOf(p,c);const wr=whyReasons(x,items,c);const tp=transparency(p);
+  let epaBlock="";
+  if(p.epa!=null){const rest=Math.max(0,p.perItem-p.epa-p.dha);const w=v=>Math.max(8,(v/p.perItem)*100);
+    epaBlock=`<div class="dr-sec"><div class="dr-sec-h">EPA / DHA-Aufschlüsselung</div><div class="split"><div class="seg-epa" style="width:${w(p.epa)}%">EPA ${p.epa}</div><div class="seg-dha" style="width:${w(p.dha)}%">DHA ${p.dha}</div>${rest>0?`<div class="seg-rest" style="width:${w(rest)}%">${rest}</div>`:""}</div><div style="font-size:11.5px;color:var(--ink-3)">Je Kapsel, in mg. Der Grundpreis rechnet nur EPA+DHA (${p.epa+p.dha} mg), nicht die Fischölmenge.</div></div>`}
+  let totoxBlock="";
+  if(p.totox!=null){const MAXT=40;const pct=x=>(x/MAXT*100);const pos=Math.min(100,pct(p.totox));
+    const v=p.totox<=10?"sehr frisch":p.totox<=19?"gut":p.totox<=26?"grenzwertig":"über Grenzwert";
+    totoxBlock=`<div class="dr-sec"><div class="dr-sec-h">TOTOX · Oxidationsgrad</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px"><span class="mono" style="font-size:22px;font-weight:600">${p.totox}</span><span style="font-size:12px;color:var(--ink-2)">${v}</span></div>
+      <div class="gauge-track"><div class="gauge-zone gz-fresh" style="width:${pct(10)}%"></div><div class="gauge-zone gz-good" style="width:${pct(9)}%"></div><div class="gauge-zone gz-mid" style="width:${pct(7)}%"></div><div class="gauge-zone gz-bad" style="width:${pct(14)}%"></div><div class="gauge-mark" style="left:${pos}%"></div></div>
+      <div class="gauge-scale"><span style="left:0%">0 frisch</span><span style="left:${pct(10)}%">10</span><span style="left:${pct(19)}%">19</span><span style="left:${pct(26)}%">26 Grenzwert</span></div></div>`}
+  const whyBlock=`<div class="dr-sec"><div class="dr-sec-h">Warum Rang ${String(wr.uRank+1).padStart(2,'0')} im Grundpreis-Vergleich?</div><div class="why-list">${wr.r.map(z=>`<div class="why-row ${z.g?'good':'bad'}"><span class="ic">${z.g?'\u2713':'\u2013'}</span><span>${z.t}</span></div>`).join("")}</div></div>`;
+  const transBlock=`<div class="dr-sec"><div class="dr-sec-h">Transparenz der Angaben</div><div class="tscore"><div class="tscore-num ${tp.tone}">${tp.pct}%</div><div class="tscore-bar"><div class="tscore-fill ${tp.tone}" style="width:${tp.pct}%"></div></div></div><div class="tcrit">${tp.crit.map(z=>`<div class="tcrit-row ${z.ok?'yes':'no'}"><span class="ic">${z.ok?'\u2713':'\u26a0'}</span><span>${z.k}</span></div>`).join("")}</div><div style="font-size:11px;color:var(--ink-3);line-height:1.5;margin-top:11px">Misst nur, wie <b>überprüfbar</b> die Angaben sind — nicht, ob das Produkt medizinisch besser wirkt.</div></div>`;
+  const dtags=(p.diet||[]).map(d=>`<span class="b b-diet">${DIET_BADGE[d]}</span>`).join("")||`<span class="b b-ghost">keine Angabe</span>`;
+  $("#drawer").innerHTML=`<div class="dr-head"><div><div class="dr-name">${p.name}</div><div class="dr-vendor">${p.vendor}</div></div>
+      <button class="close" id="drClose" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body">
+      <div class="dr-hero" style="border-left:3px solid ${col}"><div class="rankchip">Rang ${String(rank).padStart(2,'0')} / ${items.length}</div>
+        <div class="lbl">Ehrlicher Grundpreis</div><div class="big" style="color:${col}">${nf(m.perUnit)} <span style="font-size:15px;color:var(--ink-3);font-weight:500">€/${c.unitShort}</span></div>
+        <div class="sub">${c.unitLabel} · Vergleichsdosis ${S.dose} ${c.doseUnit}</div></div>
+      <div class="dr-sec-h">Rechenweg</div>
+      <div class="calc"><div class="calc-row"><span class="cl">Packungspreis</span><span class="cv">${eur(p.price)}</span></div>
+        <div class="calc-row"><span class="cl">Menge × Wirkstoff je ${p.unit}</span><span class="cv">${nf(p.count,0)} × ${nf(p.perItem,p.perItem<10?2:0)}</span></div>
+        <div class="calc-row"><span class="cl">Gesamt-Wirkstoff</span><span class="cv">${nf(total/c.unitDiv,total/c.unitDiv<10?2:0)} ${c.unitShort}</span></div>
+        <div class="calc-row tot"><span class="cl">= Grundpreis</span><span class="cv">${nf(m.perUnit)} €/${c.unitShort}</span></div></div>
+      <div class="dr-sec"><div class="dr-sec-h">Kosten & Vorrat</div><dl class="kv"><dt>Kosten pro Tag</dt><dd>${eur(m.perDay)}</dd><dt>Kosten pro Monat</dt><dd>${eur(m.perMonth)}</dd><dt>Einheiten pro Tag</dt><dd>${nf(m.unitsPerDay,1)} ${p.unit}</dd><dt>Packung reicht</dt><dd>${Math.round(m.days)} Tage</dd></dl></div>
+      <div class="dr-sec"><div class="dr-sec-h">Form & Qualität</div><dl class="kv"><dt>Chemische Form</dt><dd>${p.forms.join(", ")}</dd><dt>Qualitäts-Tier</dt><dd style="color:var(--tier${tier})">${tier} — ${TIER_LABEL[tier]}</dd><dt>Darreichung</dt><dd>${p.format}</dd><dt>Zusatzstoffe</dt><dd>${p.add!=null?p.add+" · "+ADD_LABEL[p.add]:"—"}</dd></dl><div style="margin-top:11px;display:flex;gap:6px;flex-wrap:wrap">${dtags}</div></div>
+      ${whyBlock}${transBlock}
+      ${epaBlock}${totoxBlock}
+      ${p.flag?`<div class="callout warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div><b>Deklaration prüfen.</b> ${p.flag}</div></div>`:""}
+    </div>
+    <div class="dr-foot">${p.url?`<a class="btn btn-primary btn-lg" href="${p.url}" target="_blank" rel="noopener">Zum Händler</a>`:`<button class="btn btn-disabled btn-lg" disabled title="Kein Herstellerlink hinterlegt">Zum Händler</button>`}<button class="btn btn-ghost btn-lg" id="drPinBtn" aria-pressed="${isPinned(p)}">${isPinned(p)?"Gemerkt ✓":"Merken"}</button></div>`;
+  $("#drPinBtn").onclick=()=>{togglePin(p);const pinned=isPinned(p);$("#drPinBtn").textContent=pinned?"Gemerkt ✓":"Merken";$("#drPinBtn").setAttribute("aria-pressed",pinned)};
+  $("#drClose").onclick=closeDrawer;$("#drawer").classList.add("open");$("#scrim").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");dialogOpened("drawer",triggerEl)}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");dialogClosed("drawer");if(!$("#filterpop").classList.contains("open")&&!$("#contribDrawer").classList.contains("open")&&!$("#glossDrawer").classList.contains("open")&&!$("#excludedDrawer").classList.contains("open")&&!$("#stackDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+
+/* ——— Filter ——— */
+function renderFilterChips(){
+  const fc=$("#fmtChips");fc.innerHTML="";
+  FORMATS.forEach(f=>{const b=document.createElement("button");b.className="chip";b.textContent=f;b.setAttribute("aria-pressed",S.fmts.has(f));
+    b.onclick=()=>{S.fmts.has(f)?S.fmts.delete(f):S.fmts.add(f);b.setAttribute("aria-pressed",S.fmts.has(f));liveResult()};fc.appendChild(b)});
+  const ac=$("#addChips");ac.innerHTML="";
+  ADD_FILTERS.forEach(o=>{const b=document.createElement("button");b.className="chip";b.textContent=o.l;b.setAttribute("aria-pressed",S.addMax===o.k);
+    b.onclick=()=>{S.addMax=o.k;$$("#addChips .chip").forEach((x,i)=>x.setAttribute("aria-pressed",ADD_FILTERS[i].k===o.k));liveResult()};ac.appendChild(b)});
+  const dc=$("#dietChips");dc.innerHTML="";
+  DIET_FILTERS.forEach(o=>{const b=document.createElement("button");b.className="chip";b.textContent=o.l;b.setAttribute("aria-pressed",S.diet===o.k);
+    b.onclick=()=>{S.diet=o.k;$$("#dietChips .chip").forEach((x,i)=>x.setAttribute("aria-pressed",DIET_FILTERS[i].k===o.k));liveResult()};dc.appendChild(b)});
+}
+function liveResult(){$("#fpResult").textContent=currentList().length+" Produkte"}
+function syncDose(){const c=DB[S.ing],el=$("#dose");el.min=c.doseMin;el.max=c.doseMax;el.step=c.doseStep;el.value=S.dose;$("#doseVal").textContent=S.dose+" "+c.doseUnit}
+function openFilter(triggerEl){renderFilterChips();syncDose();syncThresh();liveResult();$("#filterpop").classList.add("open");$("#scrim").classList.add("open");$("#filterpop").setAttribute("aria-hidden","false");dialogOpened("filterpop",triggerEl||$("#doseBar"))}
+function closeFilter(){$("#filterpop").classList.remove("open");$("#filterpop").setAttribute("aria-hidden","true");dialogClosed("filterpop");if(!$("#drawer").classList.contains("open")&&!$("#contribDrawer").classList.contains("open")&&!$("#glossDrawer").classList.contains("open")&&!$("#excludedDrawer").classList.contains("open")&&!$("#stackDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+
+/* ——— Controls ——— */
+$("#dose").oninput=e=>{S.dose=+e.target.value;$("#doseVal").textContent=S.dose+" "+DB[S.ing].doseUnit;liveResult();renderMain()};
+$("#pthresh").oninput=e=>{S.powderThreshold=+e.target.value;$("#pthreshVal").textContent=S.powderThreshold+" %";renderMain()};
+$("#glossBtn").onclick=openGloss;
+$("#sort").onchange=e=>{S.sort=e.target.value;renderMain()};
+$("#viewCards").onclick=()=>setView("cards");$("#viewTable").onclick=()=>setView("table");
+function setView(v){S.view=v;$("#viewCards").setAttribute("aria-pressed",v==="cards");$("#viewTable").setAttribute("aria-pressed",v==="table");renderMain()}
+$("#fpClose").onclick=()=>closeFilter();
+$("#fpApply").onclick=()=>{closeFilter();renderMain()};
+$("#fpReset").onclick=()=>{S.fmts=new Set(FORMATS);S.formSel.clear();S.addMax=3;S.diet="";renderFilterChips();liveResult();renderMain()};
+$("#contribBtn").onclick=openContrib;
+$("#scrim").onclick=()=>{closeDrawer();closeFilter();closeContrib();closeGloss();closeExcluded();closeStack()};
+$("#themeBtn").onclick=()=>{S.theme=S.theme==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",S.theme);document.documentElement.classList.add("no-anim");$("#ic-moon").style.display=S.theme==="light"?"block":"none";$("#ic-sun").style.display=S.theme==="dark"?"block":"none";renderMain();requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("no-anim")))};
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeFilter();closeContrib();closeGloss();closeExcluded();closeStack()}});
+
+
+/* ——— Produkt beitragen ——— */
+function gtinOk(code){
+  if(!/^\d+$/.test(code)||![8,12,13,14].includes(code.length))return false;
+  const d=code.split("").map(Number);const ck=d.pop();
+  let sum=0;d.reverse().forEach((v,i)=>sum+=v*(i%2===0?3:1));
+  return (10-(sum%10))%10===ck;
+}
+let kForm="", kDiet=new Set();
+function openContrib(){
+  const opts=Object.keys(DB).map(k=>`<option value="${k}">${DB[k].label}</option>`).join("");
+  const fmtOpts=FORMATS.map(f=>`<option value="${f}">${f}</option>`).join("");
+  const addOpts=ADD_LABEL.map((l,i)=>`<option value="${i}">${i} — ${l}</option>`).join("");
+  $("#contribDrawer").innerHTML=`
+    <div class="dr-head"><div><div class="dr-name">Produkt beitragen</div><div class="dr-vendor">Schema-korrektes JSON für einen GitHub-Pull-Request</div></div>
+      <button class="close" id="kClose" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body contrib">
+      <div class="ctxnote">Neue Wirkstoffe laufen bewusst über die Maintainer — hier ergänzt du <b>Produkte zu bestehenden Wirkstoffen</b>. Die Vorschau zeigt sofort, welche Kennzahl deine Zahlen ergeben — prüfe Preis und „je Einheit“ gegen die Händlerseite.</div>
+      <div class="field"><label>Wirkstoff</label><select id="k_ing" class="ksel">${opts}</select><div class="hint" id="k_ctx"></div></div>
+      <div class="field"><label>Produktname</label><input id="k_name" type="text" placeholder="z. B. Magnesiumbisglycinat 180"></div>
+      <div class="field"><label>Händler <span style="font-weight:500;color:var(--ink-3)">— Name, keine URL</span></label><input id="k_vendor" type="text" placeholder="z. B. natural-elements"></div>
+      <div class="field"><label>Produkt-URL</label><input id="k_url" type="url" placeholder="https://…"></div>
+      <div class="field"><label>EAN / GTIN <span style="font-weight:500;color:var(--ink-3)">— optional, 13-stellig (nicht die PZN)</span></label><input id="k_ean" type="text" inputmode="numeric" placeholder="4260…"><div class="hint" id="k_eanmsg"></div></div>
+      <div class="grid2">
+        <div class="field"><label>Preis (€) <span style="font-weight:500;color:var(--ink-3)">— regulär</span></label><input id="k_price" type="number" step="0.01" min="0" placeholder="0,00"></div>
+        <div class="field"><label>&nbsp;</label><label class="checkrow" style="height:39px"><input type="checkbox" id="k_approx"> Preis ist ca. (≈)</label></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Menge / Stückzahl</label><input id="k_count" type="number" min="0" placeholder="120"></div>
+        <div class="field"><label>Einheit</label><input id="k_unit" type="text" placeholder="Kaps."></div>
+      </div>
+      <div class="field"><label>Wirkstoff je Einheit (<span id="k_du" class="mono"></span>)</label><input id="k_peritem" type="number" step="any" min="0"><div class="hint" id="k_pihint"></div></div>
+      <div id="k_omega" style="display:none">
+        <div class="grid2">
+          <div class="field"><label>EPA je Einheit (mg)</label><input id="k_epa" type="number" step="any" min="0"></div>
+          <div class="field"><label>DHA je Einheit (mg)</label><input id="k_dha" type="number" step="any" min="0"></div>
+        </div>
+        <div class="field"><label>TOTOX <span style="font-weight:500;color:var(--ink-3)">— optional, Grenzwert 26</span></label><input id="k_totox" type="number" step="any" min="0"></div>
+      </div>
+      <div class="field"><label>Darreichung</label><select id="k_format" class="ksel">${fmtOpts}</select></div>
+      <div class="field"><label>Form <span style="font-weight:500;color:var(--ink-3)">— bestimmt das Qualitäts-Tier</span></label><div class="formchips" id="k_forms"></div></div>
+      <div class="field"><label>Zusatzstoffe</label><select id="k_add" class="ksel">${addOpts}</select></div>
+      <div class="field"><label>Ernährungsform <span style="font-weight:500;color:var(--ink-3)">— optional, Mehrfachauswahl</span></label><div class="formchips" id="k_diet"></div></div>
+      <div class="dr-sec-h" style="margin-top:6px">Live-Vorschau</div>
+      <div id="k_preview"></div>
+      <div class="cerr" id="k_errors"></div>
+      <div class="dr-sec-h">JSON für den Pull-Request</div>
+      <textarea class="jsonbox ksel" id="k_json" readonly spellcheck="false"></textarea>
+      <div class="copyrow"><button class="btn btn-primary btn-lg" id="k_copyjson">JSON kopieren</button><button class="btn btn-ghost btn-lg" id="k_copyprompt">LLM-Prompt</button></div>
+      <div class="miniok" id="k_copymsg">In die Zwischenablage kopiert.</div>
+      <div class="hint" style="margin-top:8px">Einfügen in den <span class="mono">products</span>-Block des gewählten Wirkstoffs (als weiteres Objekt im Array), dann als Pull-Request committen.</div>
+    </div>`;
+  $("#k_ing").value=S.ing;
+  const diet=[["vegan","vegan"],["vegetarian","vegetarisch"],["gelatin_free","gelatinefrei"]];
+  $("#k_diet").innerHTML=diet.map(d=>`<button type="button" class="formchip" data-d="${d[0]}" aria-pressed="false">${d[1]}</button>`).join("");
+  $("#k_diet").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.getAttribute("data-d");if(kDiet.has(k)){kDiet.delete(k);b.setAttribute("aria-pressed","false")}else{kDiet.add(k);b.setAttribute("aria-pressed","true")}updateContrib()});
+  refreshContribCtx();
+  ["k_name","k_vendor","k_url","k_ean","k_price","k_count","k_unit","k_peritem","k_epa","k_dha","k_totox"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=updateContrib});
+  $("#k_approx").onchange=updateContrib;$("#k_format").onchange=updateContrib;$("#k_add").onchange=updateContrib;
+  $("#k_ing").onchange=()=>{kDiet=new Set();$("#k_diet").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));refreshContribCtx();updateContrib()};
+  $("#kClose").onclick=closeContrib;
+  $("#k_copyjson").onclick=()=>copyText($("#k_json").value);
+  $("#k_copyprompt").onclick=()=>copyText(contribPrompt());
+  updateContrib();
+  $("#contribDrawer").classList.add("open");$("#scrim").classList.add("open");$("#contribDrawer").setAttribute("aria-hidden","false");
+  dialogOpened("contribDrawer",$("#contribBtn"));
+}
+function closeContrib(){$("#contribDrawer").classList.remove("open");$("#contribDrawer").setAttribute("aria-hidden","true");dialogClosed("contribDrawer");if(!$("#drawer").classList.contains("open")&&!$("#filterpop").classList.contains("open")&&!$("#glossDrawer").classList.contains("open")&&!$("#excludedDrawer").classList.contains("open")&&!$("#stackDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+function refreshContribCtx(){
+  const c=DB[$("#k_ing").value];
+  $("#k_du").textContent=c.doseUnit;
+  $("#k_ctx").innerHTML=`Kennzahl: <b>€ pro ${c.unitShort}</b> · „je Einheit“ in <b>${c.doseUnit}</b>${c.epaDha?" (EPA+DHA)":""}.`;
+  $("#k_omega").style.display=c.epaDha?"":"none";
+  $("#k_pihint").innerHTML=c.epaDha?"Muss <b>EPA + DHA</b> sein — nicht die Fischölmenge. Trag EPA und DHA ein, dann wird „je Einheit“ automatisch gesetzt.":(c.unitLabel.includes("elementar")?"<b>Elementarer</b> Anteil je Einheit, nicht die Verbindungsmasse.":"Wirkstoffmenge je Einheit, in "+c.doseUnit+".");
+  kForm=c.forms[0];
+  $("#k_forms").innerHTML=c.forms.map(f=>`<button type="button" class="formchip" data-f="${f}" aria-pressed="${f===kForm}">${f}</button>`).join("");
+  $("#k_forms").querySelectorAll("button").forEach(b=>b.onclick=()=>{kForm=b.getAttribute("data-f");$("#k_forms").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));updateContrib()});
+}
+function readContrib(){
+  const c=DB[$("#k_ing").value];const num=id=>{const v=parseFloat(($("#"+id).value||"").replace(",","."));return isFinite(v)?v:null};
+  let perItem=num("k_peritem");
+  if(c.epaDha){const e=num("k_epa"),d=num("k_dha");if(e!=null&&d!=null){perItem=Math.round((e+d)*10)/10;$("#k_peritem").value=perItem}}
+  return {c,name:($("#k_name").value||"").trim(),vendor:($("#k_vendor").value||"").trim(),url:($("#k_url").value||"").trim(),
+    ean:($("#k_ean").value||"").trim(),price:num("k_price"),approx:$("#k_approx").checked,count:num("k_count"),
+    unit:($("#k_unit").value||"").trim(),perItem,format:$("#k_format").value,form:kForm,add:parseInt($("#k_add").value,10),
+    diet:[...kDiet],epa:num("k_epa"),dha:num("k_dha"),totox:num("k_totox")};
+}
+function validateContrib(f){
+  const errs=[],warns=[];
+  if(!f.name)errs.push("Produktname fehlt.");
+  if(!f.vendor)errs.push("Händler fehlt.");else if(/^https?:\/\//i.test(f.vendor))warns.push("Händler als Name eintragen (z. B. natural-elements), nicht als URL.");
+  if(f.price==null||f.price<=0)errs.push("Preis fehlt oder ist 0.");
+  if(f.count==null||f.count<=0)errs.push("Menge fehlt oder ist 0.");
+  if(!f.unit)errs.push("Einheit fehlt.");
+  if(f.perItem==null||f.perItem<=0)errs.push(f.c.epaDha?"EPA und DHA eintragen — daraus wird „je Einheit“ berechnet.":"„Wirkstoff je Einheit“ fehlt.");
+  if(f.ean){if(f.ean.length===8)warns.push("8-stellig sieht nach PZN aus — die EAN vom Strichcode ist 13-stellig.");else if(!gtinOk(f.ean))errs.push("EAN-Prüfziffer stimmt nicht — Ziffernfolge prüfen (keine PZN, keine ASIN).");}
+  if(f.c.epaDha&&f.epa!=null&&f.dha!=null){const s=f.epa+f.dha;if(Math.abs(s-f.perItem)>1)warns.push("EPA + DHA = "+s+" mg weicht von „je Einheit“ ab.");}
+  return {errs,warns};
+}
+function buildJSON(f){
+  const o={name:f.name,vendor:f.vendor,url:f.url};
+  if(f.ean&&gtinOk(f.ean))o.ean=f.ean;
+  o.price=f.price;if(f.approx)o.approx=true;o.count=f.count;o.unit=f.unit;o.perItem=f.perItem;
+  o.format=f.format;o.forms=[f.form];if(!isNaN(f.add))o.additiveLevel=f.add;
+  if(f.diet&&f.diet.length)o.dietary=f.diet;
+  if(f.c.epaDha){if(f.epa!=null)o.epa=f.epa;if(f.dha!=null)o.dha=f.dha;if(f.totox!=null)o.totox=f.totox;}
+  return JSON.stringify(o,null,2);
+}
+function updateContrib(){
+  const f=readContrib();const {errs,warns}=validateContrib(f);
+  // Vorschau
+  if(errs.length===0){const p={name:f.name,vendor:f.vendor,forms:[f.form],count:f.count,perItem:f.perItem,price:f.price,unit:f.unit};
+    const m=metrics(p,f.c,f.c.doseDefault);const tier=tierOf(p,f.c);
+    $("#k_preview").innerHTML=`<div class="prev-card"><div class="prev-top"><div><div class="prev-name">${f.name}</div><div class="prev-vendor">${f.vendor}</div></div>
+      <div><div class="prev-num">${nf(m.perUnit)}</div><div class="prev-unit">€ / ${f.c.unitShort}</div></div></div>
+      <div class="badges"><span class="b b-form">${f.form}</span><span class="b b-tier${tier}"><span class="bd"></span>Qualität ${tier}</span><span class="b b-add">${ADD_LABEL[f.add]}</span></div>
+      <div style="font-size:11.5px;color:var(--ink-3);margin-top:9px;font-family:var(--mono)">${nf(m.perDay)} €/Tag · ${nf(m.perMonth)} €/Monat · reicht ~${Math.round(m.days)} Tage bei ${f.c.doseDefault} ${f.c.doseUnit}</div></div>`;
+  }else $("#k_preview").innerHTML=`<div class="prev-empty">Vorschau erscheint, sobald die Pflichtfelder gültig sind.</div>`;
+  // EAN-Feedback
+  const em=$("#k_eanmsg");if(f.ean){if(f.ean.length!==8&&gtinOk(f.ean)){em.innerHTML=`<span style="color:var(--ok)">✓ Prüfziffer gültig</span>`}else if(f.ean.length===8){em.innerHTML=`<span style="color:var(--warn)">⚠ 8-stellig — vermutlich PZN, nicht EAN</span>`}else{em.innerHTML=`<span style="color:var(--warn)">✕ Prüfziffer ungültig</span>`}}else em.textContent="";
+  // Fehler/Warnungen
+  $("#k_errors").innerHTML=errs.map(e=>`<div class="e"><span>✕</span><span>${e}</span></div>`).join("")+warns.map(w=>`<div class="w"><span>⚠</span><span>${w}</span></div>`).join("");
+  // JSON
+  $("#k_json").value=errs.length===0?buildJSON(f):"// Pflichtfelder ausfüllen — dann erscheint hier gültiges JSON.";
+}
+function contribPrompt(){
+  const c=DB[$("#k_ing").value];
+  return ["Du extrahierst Produktdaten für Supparent (Wirkstoff: "+c.label+") aus dem folgenden Händler-Text.",
+    "Gib NUR ein JSON-Objekt zurück, kein Markdown. Felder: name, vendor (Händlername, keine URL), url, ean (nur wenn wörtlich im Text, 13-stellig, sonst weglassen), price (regulär, keine Aktion), approx (true wenn ca.), count, unit, perItem ("+c.doseUnit+" je Einheit"+(c.unitLabel.includes("elementar")?", ELEMENTARER Anteil":"")+"), format, forms (eine aus: "+c.forms.join(", ")+"), additiveLevel (0-3), dietary (Teilmenge aus vegan, vegetarian, gelatin_free).",
+    c.epaDha?"Bei Omega-3: perItem = EPA + DHA. Gib epa, dha und (falls ausgewiesen) totox einzeln an. NICHT die Fischölmenge verwenden.":"",
+    "Niemals Werte raten — fehlt eine Angabe, lass das Feld weg.","","Händler-Text:","<hier einfügen>"].filter(Boolean).join("\n");
+}
+function copyText(t){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);const m=$("#k_copymsg");m.classList.add("show");setTimeout(()=>m.classList.remove("show"),1600)}
+
+
+
+
+/* Elementaranteile (ca., wasserfreie Verbindung — aus Molekulargewichten; reale Produkte variieren je nach Hydratation) */
+const ELEM={
+  magnesium:{Oxid:60,Citrat:16,Bisglycinat:14,Malat:15.5,Taurat:8.9},
+  calcium:{Carbonat:40,Citrat:21,Gluconat:9.3},
+  kalium:{Chlorid:52,Citrat:38,Gluconat:17},
+  zink:{Oxid:80,Citrat:34,Bisglycinat:31,Picolinat:21,Gluconat:14},
+  eisen:{Fumarat:33,Bisglycinat:20,Sulfat:20,Gluconat:12},
+  selen:{Selenomethionin:40,Natriumselenit:46},
+  jod:{Kaliumiodid:76,Kaliumiodat:59},
+  cholin:{"Alpha-GPC":40,Citicolin:21,Bitartrat:41},
+};
+function transparency(p){
+  const crit=[
+    {k:"Preis exakt (nicht geschätzt)",ok:!p.approx},
+    {k:"EAN geprüft (Prüfziffer gültig)",ok:!!(p.ean&&gtinOk(p.ean))},
+    {k:"Herstellerlink vorhanden",ok:!!p.url},
+    {k:"Form eindeutig deklariert",ok:!!(p.forms&&p.forms[0]&&DB[S.ing].formTier[p.forms[0]])},
+    {k:"Keine Deklarations-Warnung",ok:!p.flag},
+  ];
+  const met=crit.filter(x=>x.ok).length;const pct=Math.round(met/crit.length*100);
+  return {pct,crit,tone:pct>=80?"pos":pct>=50?"mid":"low"};
+}
+function whyReasons(x,items,c){
+  const {p,m}=x;const r=[];
+  const byU=[...items].sort((a,b)=>a.m.perUnit-b.m.perUnit);
+  const uRank=byU.findIndex(y=>y.p===p);
+  if(uRank===0)r.push({t:"niedrigster Grundpreis pro "+c.unitShort,g:true});
+  else r.push({t:nf((m.perUnit/byU[0].m.perUnit-1)*100,0)+" % teurer als Platz 1 ("+nf(byU[0].m.perUnit)+" €/"+c.unitShort+")",g:false});
+  if(p.add===0)r.push({t:"ohne Zusatzstoffe",g:true});
+  else if(p.add===1)r.push({t:"nur technische Hilfsstoffe",g:true});
+  else if(p.add>=2)r.push({t:"mehr Zusatzstoffe ("+ADD_LABEL[p.add]+")",g:false});
+  if(tierOf(p,c)==="A")r.push({t:"hochwertige Form (Qualität A)",g:true});
+  if(tierOf(p,c)==="C")r.push({t:"einfache Form (Qualität C)",g:false,tier:true});
+  if(["Pulver","Öl","Tropfen"].includes(p.format))r.push({t:"günstige Darreichung ("+p.format+")",g:true});
+  const maxPer=Math.max(...items.map(y=>y.p.perItem));
+  if(p.perItem===maxPer&&items.length>1)r.push({t:"höchste Wirkstoffmenge je Einheit",g:true});
+  if(p.flag)r.push({t:"Deklaration unklar — bitte prüfen",g:false});
+  return {r,uRank};
+}
+/* Demo-Metadaten: erzeugt gültige EANs/Links/Preis-Flags, damit der Transparenz-Score sichtbar variiert.
+   NUR Demonstration der Score-Logik — keine echten Produktdaten. */
+function mkEAN(seed){let b=String(400000000000+(seed%599999999)).slice(0,12);const d=b.split("").map(Number);let s=0;d.forEach((v,i)=>s+=v*(i%2===0?1:3));return b+((10-s%10)%10)}
+(function enrichDemo(){
+  const good=new Set(["natural-elements","esn.com","pure-nutrition.de","natugena.de","norsan.de","ironbrothers-shop.com","cosphera.de"]);
+  Object.keys(DB).forEach(ing=>DB[ing].products.forEach((p,idx)=>{
+    const seed=ing.charCodeAt(0)*131+ing.length*997+idx*104729;const h=(ing.length*7+idx*17)%10;
+    if(good.has(p.vendor)){p.approx=false;p.ean=mkEAN(seed);if(h<7)p.url="https://"+p.vendor.replace(/[^a-z0-9.]/gi,"").toLowerCase().replace(/^(.*)$/,"$1")+"/p/"+ing+"-"+idx;}
+    else{p.approx=true;if(h<3)p.ean=mkEAN(seed);}
+    if(p.vendor==="ironbrothers-shop.com"&&ing==="omega3")p.ean="4260603592807";
+  }));
+})();
+
+/* ——— Wirkstoff-Info / Glossar ——— */
+function openGloss(){
+  const c=DB[S.ing];const g=GLOSS[S.ing]||{forms:{}};
+  const rows=c.forms.map(f=>{const tier=(c.formTier&&c.formTier[f])||"B";const note=(g.forms&&g.forms[f])||"";
+    const ef=(ELEM[S.ing]||{})[f];const efb=ef!=null?`<div class="glossef">${stepGaugeHTML(1-ef/100,tier,true)}<span class="efbar-lbl">${nf(ef,ef<10?1:0)} % elementar</span></div>`:"";
+    return `<div class="grow"><div class="grow-h"><span class="fname">${f}</span><span class="b b-tier${tier}"><span class="bd"></span>Qualität ${tier}</span></div><p>${note}</p>${efb}</div>`}).join("");
+  $("#glossDrawer").innerHTML=`
+    <div class="dr-head"><div><div class="dr-name">${c.label}</div><div class="dr-vendor">Wirkstoff-Info · Formen & Bioverfügbarkeit</div></div>
+      <button class="close" id="glClose" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body">
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:18px">${c.sub}</p>
+      ${g.take?`<div class="gloss-take"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Einnahme:</b> ${g.take}</div></div>`:""}
+      <div class="dr-sec-h">Formen im Vergleich</div>
+      ${ELEM[S.ing]?`<div class="efnote">Der Balken zeigt den <b>elementaren Anteil</b> je Verbindung (ca., aus dem Molekulargewicht). Hoher Anteil heißt nicht bessere Aufnahme: Oxid ist elementarreich, aber schlecht verfügbar. Der Grundpreis rechnet ohnehin auf elementaren Wirkstoff um.</div>`:""}
+      <div class="glist">${rows}</div>
+      <div class="dr-sec-h" style="margin-top:22px">Was A / B / C bedeutet</div>
+      <div class="glegend">
+        <div class="lr"><span class="b b-tierA"><span class="bd"></span>A</span> aktiv / Chelat — hohe Bioverfügbarkeit</div>
+        <div class="lr"><span class="b b-tierB"><span class="bd"></span>B</span> Standard — solide, meist ausreichende Wahl</div>
+        <div class="lr"><span class="b b-tierC"><span class="bd"></span>C</span> günstig / schwächer verfügbar</div>
+      </div>
+      <div class="gloss-disc">Allgemeine Informationen zu Bioverfügbarkeit und üblicher Einnahme — keine medizinische Beratung und keine Dosierungsempfehlung. Individueller Bedarf, Vorerkrankungen und Wechselwirkungen gehören ärztlich abgeklärt.</div>
+    </div>`;
+  $("#glClose").onclick=closeGloss;
+  $("#glossDrawer").classList.add("open");$("#scrim").classList.add("open");$("#glossDrawer").setAttribute("aria-hidden","false");
+  dialogOpened("glossDrawer",$("#glossBtn"));
+}
+function closeGloss(){$("#glossDrawer").classList.remove("open");$("#glossDrawer").setAttribute("aria-hidden","true");dialogClosed("glossDrawer");if(!$("#drawer").classList.contains("open")&&!$("#filterpop").classList.contains("open")&&!$("#contribDrawer").classList.contains("open")&&!$("#excludedDrawer").classList.contains("open")&&!$("#stackDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+/* ——— Warum fehlen manche Wirkstoffe? ——— */
+function openExcluded(){
+  $("#excludedDrawer").innerHTML=`
+    <div class="dr-head"><div><div class="dr-name">Warum fehlen manche Wirkstoffe?</div><div class="dr-vendor">Kuration statt Vollständigkeit</div></div>
+      <button class="close" id="exClose" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body">
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:18px">Supparent nimmt nur Wirkstoffe auf, bei denen ein ehrlicher Preisvergleich pro Milligramm möglich ist. Bei manchen Extrakten schwankt die Standardisierung so stark, dass ein mg-Vergleich das genaue Gegenteil von dem zeigen würde, was zählt.</p>
+      <div class="dr-sec"><div class="dr-sec-h">Beispiel: Ashwagandha</div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.65">Die Withanolid-Konzentration reicht je nach Extrakt von ca. 1,5&nbsp;% (Rohpulver) über 5&nbsp;% (KSM-66) und 10&nbsp;% (Sensoril) bis 35&nbsp;% (Shoden). Konkret: 120&nbsp;mg Shoden liefern ~42&nbsp;mg Withanolide — <b>mehr</b> als 600&nbsp;mg KSM-66 (~30&nbsp;mg). Ein Preis pro Milligramm Extrakt wäre hier aktiv irreführend, nicht nur ungenau.</p>
+      </div>
+      <div class="dr-sec"><div class="dr-sec-h">Gilt genauso für</div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.65">Curcumin und andere standardisierungsabhängige Extrakte — aus demselben Grund. Kombipräparate (z.&nbsp;B. Magnesium+Vitamin&nbsp;D) fehlen ebenfalls: nicht in Einzelwirkstoffpreise zerlegbar.</p>
+      </div>
+      <div class="dr-sec"><div class="dr-sec-h">Extrakte mit schwankendem Wirkstoffgehalt</div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.65"><b>NMN</b> (in der EU zudem mit ungeklärtem Novel-Food-Status), <b>trans-Resveratrol</b> (der aktive trans-Anteil wird selten ausgewiesen) und <b>Grüntee-Extrakt</b> (der EGCG-Gehalt variiert stark) fehlen aus demselben Grund wie Ashwagandha: Ein Preis pro Milligramm Extrakt sagt nichts über die tatsächlich enthaltene Wirkstoffmenge.</p>
+      </div>
+      <div class="dr-sec"><div class="dr-sec-h">Und bei Jod: Kelp statt Kaliumiodid</div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.65">Jod ist aufgenommen — aber nur als definierte Verbindung. In <b>Kelp und anderen Algen</b> schwankt der Jodgehalt je Charge extrem und kann die Obergrenze weit überschreiten. Deshalb steht bei Jod nur <b>Kaliumiodid/-iodat</b> mit deklariertem µg-Gehalt im Vergleich, kein Algenpulver.</p>
+      </div>
+      <div class="gloss-disc">Lieber wenige Wirkstoffe ehrlich vergleichbar als viele mit Zahlen, die in die Irre führen.</div>
+    </div>`;
+  $("#exClose").onclick=closeExcluded;
+  $("#excludedDrawer").classList.add("open");$("#scrim").classList.add("open");$("#excludedDrawer").setAttribute("aria-hidden","false");
+  dialogOpened("excludedDrawer",$("#excludedBtn"));
+}
+function closeExcluded(){$("#excludedDrawer").classList.remove("open");$("#excludedDrawer").setAttribute("aria-hidden","true");dialogClosed("excludedDrawer");if(!$("#drawer").classList.contains("open")&&!$("#filterpop").classList.contains("open")&&!$("#contribDrawer").classList.contains("open")&&!$("#glossDrawer").classList.contains("open")&&!$("#stackDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+$("#excludedBtn").onclick=openExcluded;
+
+/* ——— Vergleichs-Tray / Stack-Rechner ——— */
+function renderTray(){
+  const tray=$("#tray");
+  const entries=pinnedEntries();
+  if(!entries.length){tray.classList.remove("show");tray.innerHTML="";document.body.classList.remove("has-tray");return}
+  document.body.classList.add("has-tray");
+  const totalDay=entries.reduce((s,x)=>s+x.m.perDay,0);
+  tray.innerHTML=`<div class="tray-items">${entries.map(x=>`<span class="traychip"><b>${x.c.label}</b> ${nf(x.m.perDay)} €/T<button class="x" data-ing="${x.entry.ing}" data-key="${x.entry.key.replace(/"/g,"&quot;")}" aria-label="${x.p.name} entfernen">×</button></span>`).join("")}</div>
+    <div class="tray-sum"><span>${entries.length} angepinnt</span><b>${nf(totalDay)} €/Tag</b><span class="sep">·</span><b>${nf(totalDay*30)} €/Monat</b></div>
+    <button class="tray-expand" id="trayExpand">Vergleichen</button>`;
+  $$(".traychip .x").forEach(b=>b.onclick=e=>{e.stopPropagation();unpin(b.getAttribute("data-ing"),b.getAttribute("data-key"));if($("#stackDrawer").classList.contains("open"))openStack()});
+  $("#trayExpand").onclick=openStack;
+  tray.classList.add("show");
+}
+function openStack(){
+  const entries=pinnedEntries();
+  const byIng={};entries.forEach(x=>{(byIng[x.entry.ing]=byIng[x.entry.ing]||[]).push(x)});
+  const totalDay=entries.reduce((s,x)=>s+x.m.perDay,0);
+  const groups=Object.keys(byIng).map(ing=>{
+    const c=DB[ing];
+    const rows=byIng[ing].map(x=>{const tier=tierOf(x.p,c);
+      return `<div class="stack-row"><div class="sr-name"><b>${x.p.name}</b><span>${x.p.vendor} · bei ${nf(x.entry.dose)} ${c.doseUnit}</span></div>
+        <div class="sr-tier"><span class="b b-tier${tier}"><span class="bd"></span>${tier}</span></div>
+        <div class="sr-num">${nf(x.m.perDay)} €/Tag</div>
+        <button class="sr-x" data-ing="${ing}" data-key="${x.entry.key.replace(/"/g,"&quot;")}" aria-label="${x.p.name} entfernen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join("");
+    return `<div class="stack-group"><div class="stack-group-h">${c.label}</div>${rows}</div>`;
+  }).join("");
+  $("#stackDrawer").innerHTML=`
+    <div class="dr-head"><div><div class="dr-name">Vergleich &amp; Stack</div><div class="dr-vendor">${entries.length} Produkt${entries.length===1?"":"e"} angepinnt</div></div>
+      <button class="close" id="stClose" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body">
+      ${entries.length?groups:'<p style="color:var(--ink-3);font-size:13px">Noch nichts angepinnt — auf einer Produktkarte auf das Lesezeichen-Symbol tippen.</p>'}
+      ${entries.length?`<div class="stack-total"><span>Gesamt, alle angepinnten Produkte</span><span><b>${nf(totalDay)} €/Tag</b> · <b>${nf(totalDay*30)} €/Monat</b></span></div>`:""}
+      <div class="gloss-disc">Summe der Preise zum Zeitpunkt des Anpinnens, jeweils bei der damals eingestellten Vergleichsdosis. Keine Kombinationsempfehlung — nur die Summe dessen, was du selbst ausgewählt hast.</div>
+    </div>`;
+  $("#stClose").onclick=closeStack;
+  $$("#stackDrawer .sr-x").forEach(b=>b.onclick=()=>{unpin(b.getAttribute("data-ing"),b.getAttribute("data-key"));openStack()});
+  $("#stackDrawer").classList.add("open");$("#scrim").classList.add("open");$("#stackDrawer").setAttribute("aria-hidden","false");
+  dialogOpened("stackDrawer",$("#trayExpand"));
+}
+function closeStack(){$("#stackDrawer").classList.remove("open");$("#stackDrawer").setAttribute("aria-hidden","true");dialogClosed("stackDrawer");if(!$("#drawer").classList.contains("open")&&!$("#filterpop").classList.contains("open")&&!$("#contribDrawer").classList.contains("open")&&!$("#glossDrawer").classList.contains("open")&&!$("#excludedDrawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+
+function syncThresh(){$("#pthresh").value=S.powderThreshold;$("#pthreshVal").textContent=S.powderThreshold+" %"}
+
+/* ——— URL-Hash-Deep-Links ———
+   Serialisiert Wirkstoff, Dosis und Filter in den Hash (#ing=…&dose=…&fmt=…&form=…&add=…&diet=…).
+   Nur Nicht-Defaults werden geschrieben; ist alles Default, wird der Hash geleert.
+   Bewusst KEINE Persistenz — der State lebt ausschließlich im Link, den man teilt. */
+function writeHash(){
+  const c=DB[S.ing];const p=[];
+  const anyNonDefault=S.ing!=="magnesium"||S.dose!==c.doseDefault||S.fmts.size<FORMATS.length||S.formSel.size>0||S.addMax<3||!!S.diet;
+  if(anyNonDefault){
+    p.push("ing="+encodeURIComponent(S.ing));
+    if(S.dose!==c.doseDefault)p.push("dose="+S.dose);
+    if(S.fmts.size<FORMATS.length)p.push("fmt="+[...S.fmts].map(encodeURIComponent).join(","));
+    if(S.formSel.size>0)p.push("form="+[...S.formSel].map(encodeURIComponent).join(","));
+    if(S.addMax<3)p.push("add="+S.addMax);
+    if(S.diet)p.push("diet="+S.diet);
+  }
+  const h=p.join("&");
+  if(("#"+h===location.hash)||(h===""&&location.hash===""))return;
+  try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}
+  catch(e){location.hash=h}  /* file://-Fallback: fügt ggf. History-Einträge hinzu, funktioniert aber überall */
+}
+function applyHash(){
+  const raw=location.hash.slice(1);if(!raw)return;
+  let q;try{q=new URLSearchParams(raw)}catch(e){return}
+  const ing=q.get("ing");
+  if(ing&&DB[ing]){
+    S.ing=ing;
+    const cat=CATS.find(x=>x.ings.includes(ing));if(cat)S.cat=cat.key;
+    S.dose=DB[ing].doseDefault;S.formSel.clear();
+  }
+  const c=DB[S.ing];
+  const d=parseFloat(q.get("dose"));
+  if(!isNaN(d))S.dose=Math.min(c.doseMax,Math.max(c.doseMin,d));
+  const fmt=q.get("fmt");
+  if(fmt){const v=fmt.split(",").map(decodeURIComponent).filter(x=>FORMATS.includes(x));if(v.length)S.fmts=new Set(v)}
+  const form=q.get("form");
+  if(form){const valid=new Set(c.products.map(x=>x.forms[0]));const v=form.split(",").map(decodeURIComponent).filter(x=>valid.has(x));S.formSel=new Set(v)}
+  const add=parseInt(q.get("add"),10);
+  if(!isNaN(add)&&add>=0&&add<=3)S.addMax=add;
+  const diet=q.get("diet");
+  if(diet==="vegetarian"||diet==="vegan")S.diet=diet;
+}
+addEventListener("hashchange",()=>{applyHash();renderCatbar();renderIngbar(false);syncDose();renderMain()});
+
+
+/* ——— Init ——— */
+$("#printStamp").textContent="Supparent — ehrlicher Grundpreis · gedruckt am "+new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+$("#printBtn").onclick=()=>window.print();
+setupCarouselArrows("catTrack");setupCarouselArrows("ingTrack");
+renderTray();
+applyHash();
+renderCatbar();renderIngbar(false);syncDose();syncThresh();$("#sort").value=S.sort;renderMain();
+</script>
+</body>
+</html>
